@@ -25,7 +25,7 @@ export default function Footer() {
           <Image src="/logo-icon.png" alt="" width={32} height={32} className="h-8 w-8" />
           <span className="flex flex-col items-center text-center leading-tight">
             <span className="font-serif text-base tracking-wide text-[#1a1a1a]">{SITE_NAME}</span>
-            <span className="font-script text-base text-lilac-deep">{SITE_TAGLINE}</span>
+            <span className="font-serif text-sm text-lilac-deep">{SITE_TAGLINE}</span>
           </span>
         </span>
         <nav className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium uppercase tracking-widest text-[#1a1a1a]/70">

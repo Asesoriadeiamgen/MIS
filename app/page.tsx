@@ -53,7 +53,7 @@ export default async function Home() {
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 px-4 pb-10 pt-6 text-center sm:pt-8">
           <Image
             src="/logo-full.png"
-            alt="María Isabel Sosa — Asesora y Coach en Imagen"
+            alt="María Isabel Sosa — Imagen y Crecimiento Personal"
             width={520}
             height={484}
             className="h-auto w-52 sm:w-64"

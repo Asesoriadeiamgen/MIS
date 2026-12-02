@@ -25,7 +25,7 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
-// Cursiva del isologo (la firma "Asesora y Coach en Imagen"): se usa para
+// Cursiva del isologo (la firma del logo): se usa para
 // acentos de marca, no para texto de lectura extensa.
 const alexBrush = Alex_Brush({
   variable: "--font-alex-brush",

@@ -25,7 +25,7 @@ export default async function Navbar() {
             <span className="font-serif text-base tracking-wide whitespace-nowrap text-[#1a1a1a]">
               {SITE_NAME}
             </span>
-            <span className="font-script text-base whitespace-nowrap text-lilac-deep">
+            <span className="font-serif text-sm whitespace-nowrap text-lilac-deep">
               {SITE_TAGLINE}
             </span>
           </span>

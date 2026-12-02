@@ -1,5 +1,5 @@
 export const SITE_NAME = "María Isabel Imagen";
-export const SITE_TAGLINE = "Asesora y Coach en Imagen";
+export const SITE_TAGLINE = "Imagen y Crecimiento Personal";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tudominio.com.ar";
 export const SITE_DESCRIPTION =
   "Asesoría de imagen y coaching personal: colorimetría, guardarropa, personal shopper e imagen ejecutiva, online y presencial.";
