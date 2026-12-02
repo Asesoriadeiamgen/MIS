@@ -7,7 +7,7 @@ export const CONTACT_EMAIL = "misasesoriaimagen@gmail.com";
 // Código de país + número, sin "+" ni espacios (Argentina: 549 + código de área sin 0 + número sin 15).
 export const WHATSAPP_NUMBER = "5493516577125";
 export const INSTAGRAM_ACCOUNTS = [
-  { href: "https://www.instagram.com/mariaisabelsosa.ok?utm_source=qr&bqrl=amY4eHN0a2d4dTg=", label: "@mariaisabelsosa.ok" },
+  { href: "https://www.instagram.com/mariaisabelsosa.ok", label: "@mariaisabelsosa.ok" },
 ];
 
 // Diccionario de términos del rubro (asesoría de imagen): se usa para derivar
