@@ -15,7 +15,9 @@ import {
   IconTienda,
   IconFaq,
   IconAgenda,
+  IconInstagram,
 } from "@/components/icons";
+import { INSTAGRAM_ACCOUNTS } from "@/lib/seo";
 import WelcomeGateOverlay from "@/components/WelcomeGateOverlay";
 import TestimonioCard from "@/components/TestimonioCard";
 
@@ -111,6 +113,22 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <section className="bg-soft-bg">
+        <div className="mx-auto max-w-5xl px-4 py-12 text-center">
+          <h2 className="font-serif text-2xl">Seguime en Instagram</h2>
+          <p className="mt-2 text-[#1a1a1a]/70">Tips de imagen, colorimetría y novedades.</p>
+          <a
+            href={INSTAGRAM_ACCOUNTS[0].href}
+            target="_blank"
+            rel="noreferrer"
+            className={`${BUTTON_OUTLINE} mt-5 inline-flex items-center gap-2`}
+          >
+            <IconInstagram className="h-5 w-5" />
+            {INSTAGRAM_ACCOUNTS[0].label}
+          </a>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-5xl px-4 py-16 text-center">
         <h2 className="font-serif text-2xl">¿Lista para dar el siguiente paso?</h2>
