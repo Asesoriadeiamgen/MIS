@@ -9,7 +9,7 @@ import FloatingWhatsapp from "@/components/FloatingWhatsapp";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, CONTACT_EMAIL, INSTAGRAM_ACCOUNTS } from "@/lib/seo";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-M553RRNB";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-58ZDRPZ4";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
