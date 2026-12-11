@@ -401,61 +401,125 @@ function statRow(label: string, value: string | number) {
   return `<tr><td style="padding:6px 16px 6px 0; font-size:14px; color:#1a1a1a99;">${label}</td><td style="padding:6px 0; font-size:14px; font-weight:bold; text-align:right;">${value}</td></tr>`;
 }
 
+function kpiCell(label: string, value: string | number, sub?: string) {
+  return `<td width="33%" style="padding:6px;">
+    <div style="background:#f6f3fd; border-radius:6px; padding:16px 8px; text-align:center;">
+      <div style="font-size:30px; line-height:34px; color:#b00e0d; font-family:Georgia,'Times New Roman',serif;">${value}</div>
+      <div style="font-size:12px; font-weight:bold; margin-top:4px; color:#1a1a1a;">${label}</div>
+      ${sub ? `<div style="font-size:11px; color:#1a1a1a99; margin-top:2px;">${sub}</div>` : ""}
+    </div>
+  </td>`;
+}
+
+function sectionTitle(text: string) {
+  return `<h2 style="font-family:Georgia,'Times New Roman',serif; font-size:18px; font-weight:normal; color:#b00e0d; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid #b00e0d;">${text}</h2>`;
+}
+
+function dataRows(rows: [string, string | number][]) {
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${rows
+    .map(
+      ([l, v], i) =>
+        `<tr style="background:${i % 2 ? "#faf7f7" : "#ffffff"};"><td style="padding:9px 12px; font-size:14px; color:#1a1a1a;">${l}</td><td style="padding:9px 12px; font-size:14px; font-weight:bold; text-align:right; color:#1a1a1a;">${v}</td></tr>`
+    )
+    .join("")}</table>`;
+}
+
+function formatShortDate(d: Date) {
+  return d.toLocaleDateString("es-AR", { day: "numeric", month: "long", timeZone: "America/Argentina/Buenos_Aires" });
+}
+
+export function buildWeeklyReportHtml(s: WeeklyStats): { html: string; range: string } {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const end = new Date();
+  const start = new Date(end.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const range = `${formatShortDate(start)} al ${formatShortDate(end)}`;
+
+  const topProductosHtml = s.topProductos.length
+    ? dataRows(s.topProductos.map(([title, qty]) => [title, `${qty} u.`]))
+    : `<p style="font-size:13px; color:#1a1a1a99; margin:4px 0 0;">Sin ventas esta semana.</p>`;
+
+  const html = `
+      <div style="background:#f3f1f6; padding:24px 12px; font-family:Arial,Helvetica,sans-serif; color:#1a1a1a;">
+        <div style="max-width:600px; margin:0 auto; background:#ffffff; border-radius:8px; overflow:hidden;">
+          <div style="text-align:center; padding:28px 24px 8px;">
+            <img src="${siteUrl}/logo-full.png" alt="${SITE_NAME}" width="140" style="width:140px; height:auto; display:inline-block;" />
+          </div>
+          <div style="text-align:center; padding:4px 24px 24px;">
+            <h1 style="font-family:Georgia,'Times New Roman',serif; font-size:26px; font-weight:normal; margin:8px 0 4px;">Reporte semanal</h1>
+            <p style="font-size:13px; color:#1a1a1a99; margin:0;">${range}</p>
+          </div>
+
+          <div style="padding:0 18px 8px;">
+            <table width="100%" cellpadding="0" cellspacing="0"><tr>
+              ${kpiCell("Turnos reservados", s.turnosNuevos, "esta semana")}
+              ${kpiCell("Pedidos pagados", s.pedidosPagados, "esta semana")}
+              ${kpiCell("Ingresos", formatARS(s.ingresos), "pedidos pagados")}
+            </tr><tr>
+              ${kpiCell("Clientas nuevas", s.nuevosUsuarios, "cuentas creadas")}
+              ${kpiCell("Próximos turnos", s.turnosProximaSemana, "próximos 7 días")}
+              ${kpiCell("Pedidos nuevos", s.pedidosNuevos, "iniciados")}
+            </tr></table>
+          </div>
+
+          <div style="padding:0 30px 8px;">
+            ${sectionTitle("Agenda y turnos")}
+            ${dataRows([
+              ["Turnos reservados esta semana", s.turnosNuevos],
+              ["Turnos confirmados", s.turnosConfirmados],
+              ["Turnos agendados para los próximos 7 días", s.turnosProximaSemana],
+            ])}
+
+            ${sectionTitle("Ventas")}
+            ${dataRows([
+              ["Pedidos nuevos", s.pedidosNuevos],
+              ["Pedidos pagados", s.pedidosPagados],
+              ["Ingresos (pedidos pagados)", formatARS(s.ingresos)],
+              ["Códigos de ebook generados", s.codigosGenerados],
+              ["Códigos de ebook canjeados", s.codigosCanjeados],
+            ])}
+            <p style="font-size:13px; font-weight:bold; margin:16px 0 6px;">Lo más vendido de la semana</p>
+            ${topProductosHtml}
+
+            ${sectionTitle("Visitas al sitio")}
+            <p style="font-size:13px; color:#1a1a1a99; margin:0; line-height:1.6;">
+              Las visitas y las páginas más vistas se podrán ver acá en cuanto quede activo Google Analytics.
+            </p>
+
+            ${sectionTitle("Tu sitio hoy")}
+            ${dataRows([
+              ["Clientas registradas", s.totales.usuarios],
+              ["Servicios activos", s.totales.servicios],
+              ["Formaciones activas", s.totales.formaciones],
+              ["Testimonios publicados", s.totales.testimonios],
+              ["Artículos de Colorimetría", s.totales.colorimetriaPosts],
+              ["Notas del Blog", s.totales.blogPosts],
+              ["Vouchers de regalo activos", s.totales.vouchers],
+            ])}
+          </div>
+
+          <div style="text-align:center; padding:24px 24px 8px;">
+            <a href="${siteUrl}/admin" style="display:inline-block; padding:12px 28px; background:#1a1a1a; color:#ffffff; text-decoration:none; font-size:12px; letter-spacing:1px; text-transform:uppercase;">Entrar al panel</a>
+          </div>
+          <p style="font-size:11px; color:#1a1a1a80; text-align:center; padding:12px 30px 28px; margin:0; line-height:1.6;">
+            Te llega todos los lunes. Adjuntamos también el backup completo de la base de datos (archivo JSON), por si alguna vez hace falta restaurar algo.
+          </p>
+        </div>
+      </div>
+    `;
+  return { html, range };
+}
+
 export async function sendBackupEmail(params: {
   to: string;
   jsonContent: string;
   dateLabel: string;
   stats: WeeklyStats;
 }) {
-  const s = params.stats;
-  const topProductosHtml = s.topProductos.length
-    ? `<table style="width:100%; border-collapse: collapse; margin-top:4px;">${s.topProductos
-        .map(([title, qty]) => statRow(title, `${qty} u.`))
-        .join("")}</table>`
-    : `<p style="font-size:13px; color:#1a1a1a99; margin:4px 0 0;">Sin ventas esta semana.</p>`;
-
+  const { html, range } = buildWeeklyReportHtml(params.stats);
   return send({
     to: params.to,
-    subject: `Resumen semanal de ${SITE_NAME} — ${params.dateLabel}`,
-    html: `
-      <div style="font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; max-width: 560px; margin: 0 auto;">
-        <h1 style="font-size:20px; font-weight:normal; margin:0 0 4px;">Resumen semanal — ${params.dateLabel}</h1>
-        <p style="font-size:12px; color:#1a1a1a99; margin:0 0 24px;">Últimos 7 días</p>
-
-        <table style="width:100%; border-collapse: collapse; margin-bottom: 24px;">
-          ${statRow("Usuarios nuevos", s.nuevosUsuarios)}
-          ${statRow("Turnos reservados esta semana", s.turnosNuevos)}
-          ${statRow("Turnos confirmados esta semana", s.turnosConfirmados)}
-          ${statRow("Turnos agendados próx. 7 días", s.turnosProximaSemana)}
-          ${statRow("Pedidos nuevos", s.pedidosNuevos)}
-          ${statRow("Pedidos pagados", s.pedidosPagados)}
-          ${statRow("Ingresos (pedidos pagados)", formatARS(s.ingresos))}
-          ${statRow("Códigos de ebook generados", s.codigosGenerados)}
-          ${statRow("Códigos de ebook canjeados", s.codigosCanjeados)}
-        </table>
-
-        <h2 style="font-size:15px; font-weight:bold; margin:0 0 8px;">Productos más vendidos esta semana</h2>
-        ${topProductosHtml}
-
-        <h2 style="font-size:15px; font-weight:bold; margin:24px 0 8px;">Totales acumulados</h2>
-        <table style="width:100%; border-collapse: collapse; margin-bottom: 24px;">
-          ${statRow("Usuarios registrados", s.totales.usuarios)}
-          ${statRow("Servicios activos", s.totales.servicios)}
-          ${statRow("Formaciones activas", s.totales.formaciones)}
-          ${statRow("Cursos activos", s.totales.cursos)}
-          ${statRow("Ebooks activos", s.totales.ebooks)}
-          ${statRow("Vouchers activos", s.totales.vouchers)}
-          ${statRow("Testimonios activos", s.totales.testimonios)}
-          ${statRow("Notas de blog activas", s.totales.blogPosts)}
-          ${statRow("Artículos de colorimetría", s.totales.colorimetriaPosts)}
-        </table>
-
-        <p style="font-size:12px; color:#1a1a1a99; border-top:1px solid rgba(43,38,34,.12); padding-top:16px;">
-          Estos números no incluyen visitas/tráfico del sitio — para eso revisá Google Analytics o Vercel Analytics.
-          Adjuntamos también el backup completo de la base de datos en formato JSON, por si hace falta restaurar algo.
-        </p>
-      </div>
-    `,
+    subject: `Tu reporte semanal — ${SITE_NAME} (${range})`,
+    html,
     attachments: [
       {
         filename: `backup-${params.dateLabel}.json`,
