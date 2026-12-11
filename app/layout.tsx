@@ -43,6 +43,8 @@ export const metadata: Metadata = {
   keywords: ["asesoría de imagen", "coaching de imagen", "colorimetría", "personal shopper", SITE_NAME],
   authors: [{ name: SITE_NAME }],
   alternates: { canonical: "/" },
+  // Código de Google Search Console: se carga en NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION o se pega acá.
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
   openGraph: {
     type: "website",
     locale: "es_AR",
