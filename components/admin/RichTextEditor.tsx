@@ -26,7 +26,7 @@ const BUTTON = "rounded-sm border border-black/15 px-2 py-1 text-xs hover:bg-bla
  * `defaultValue` + mutación imperativa) para no perder lo escrito si el
  * formulario padre se re-renderiza por otro motivo (ej. subir una foto).
  */
-export default function RichTextEditor(props: { name: string; defaultValue?: string }) {
+export default function RichTextEditor(props: { name: string; defaultValue?: string; compact?: boolean }) {
   const editorRef = useRef<HTMLDivElement>(null);
   const [html, setHtml] = useState(props.defaultValue ?? "");
 
@@ -64,27 +64,31 @@ export default function RichTextEditor(props: { name: string; defaultValue?: str
         <button type="button" className={BUTTON} onClick={() => exec("italic")}>
           <i>I</i>
         </button>
-        <button type="button" className={BUTTON} onClick={() => exec("justifyLeft")} title="Alinear a la izquierda">
-          ≡←
-        </button>
-        <button type="button" className={BUTTON} onClick={() => exec("justifyCenter")} title="Centrar">
-          ≡○
-        </button>
-        <button type="button" className={BUTTON} onClick={() => exec("justifyRight")} title="Alinear a la derecha">
-          ≡→
-        </button>
-        <button type="button" className={BUTTON} onClick={() => exec("justifyFull")} title="Justificar">
-          ≡≡
-        </button>
-        <button type="button" className={BUTTON} onClick={() => exec("insertUnorderedList")}>
-          Lista
-        </button>
-        <button type="button" className={BUTTON} onClick={() => exec("insertOrderedList")}>
-          1. Lista
-        </button>
-        <button type="button" className={BUTTON} onClick={handleLink}>
-          Link
-        </button>
+        {!props.compact && (
+          <>
+            <button type="button" className={BUTTON} onClick={() => exec("justifyLeft")} title="Alinear a la izquierda">
+              ≡←
+            </button>
+            <button type="button" className={BUTTON} onClick={() => exec("justifyCenter")} title="Centrar">
+              ≡○
+            </button>
+            <button type="button" className={BUTTON} onClick={() => exec("justifyRight")} title="Alinear a la derecha">
+              ≡→
+            </button>
+            <button type="button" className={BUTTON} onClick={() => exec("justifyFull")} title="Justificar">
+              ≡≡
+            </button>
+            <button type="button" className={BUTTON} onClick={() => exec("insertUnorderedList")}>
+              Lista
+            </button>
+            <button type="button" className={BUTTON} onClick={() => exec("insertOrderedList")}>
+              1. Lista
+            </button>
+            <button type="button" className={BUTTON} onClick={handleLink}>
+              Link
+            </button>
+          </>
+        )}
       </div>
       <div
         ref={editorRef}
@@ -92,7 +96,7 @@ export default function RichTextEditor(props: { name: string; defaultValue?: str
         suppressContentEditableWarning
         onInput={sync}
         onBlur={sync}
-        className="min-h-[200px] rounded-sm border border-black/15 bg-white px-3 py-2 text-sm focus:border-black/40 focus:outline-none [&_a]:underline [&_li]:ml-4 [&_ol]:list-decimal [&_ul]:list-disc"
+        className={`${props.compact ? "min-h-[36px]" : "min-h-[200px]"} rounded-sm border border-black/15 bg-white px-3 py-2 text-sm focus:border-black/40 focus:outline-none [&_a]:underline [&_li]:ml-4 [&_ol]:list-decimal [&_ul]:list-disc`}
       />
       <input type="hidden" name={props.name} value={html} readOnly />
     </div>

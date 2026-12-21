@@ -41,11 +41,19 @@ export default function TestimonioForm(props: { testimonio?: Testimonio }) {
     setError(null);
     try {
       if (editing && props.testimonio) {
-        await updateTestimonio(props.testimonio.id, formData);
+        const result = await updateTestimonio(props.testimonio.id, formData);
+        if (result?.error) {
+          setError(result.error);
+          return;
+        }
         router.push("/admin/testimonios");
         return;
       }
-      await createTestimonio(formData);
+      const result = await createTestimonio(formData);
+      if (result?.error) {
+        setError(result.error);
+        return;
+      }
       formRef.current.reset();
       setPhotoUrl("");
     } catch (err) {
