@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 const LINKS = [
   { href: "/admin/agenda", label: "Agenda" },
   { href: "/admin/pedidos", label: "Pedidos" },
+  { href: "/admin/novedades", label: "Novedades" },
   { href: "/admin/sobre-mi", label: "Sobre mí" },
   { href: "/admin/servicios", label: "Servicios" },
   { href: "/admin/formaciones", label: "Formaciones" },

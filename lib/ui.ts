@@ -8,3 +8,7 @@ export const INPUT =
   "w-full rounded-sm border border-black/15 bg-white px-3 py-2 text-sm text-[#1a1a1a] focus:border-black/40 focus:outline-none";
 
 export const LABEL = "text-xs font-medium uppercase tracking-widest text-[#1a1a1a]/70";
+
+/** Para renderizar HTML enriquecido (negrita, listas, links) guardado por RichTextEditor. */
+export const RICH_TEXT =
+  "[&_a]:underline [&_li]:ml-4 [&_ol]:list-decimal [&_p]:mb-2 [&_p:last-child]:mb-0 [&_ul]:list-disc";

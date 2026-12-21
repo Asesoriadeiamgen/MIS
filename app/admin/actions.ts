@@ -35,6 +35,7 @@ type OrderableTable =
   | "servicios"
   | "packs"
   | "testimonios"
+  | "announcements"
   | "faqs"
   | "galeria_fotos"
   | "tienda_categorias"
@@ -317,21 +318,34 @@ export async function updatePack(id: string, formData: FormData) {
   revalidatePath("/formaciones");
 }
 
-export async function createTestimonio(formData: FormData) {
-  await requireAdmin();
-  const supabase = await createClient();
-  const { error } = await supabase.from("testimonios").insert({
-    client_name: String(formData.get("client_name")),
-    quote: String(formData.get("quote")),
-    photo_url: String(formData.get("photo_url") || "") || null,
-    rating: Number(formData.get("rating")) || null,
-    product_or_service: String(formData.get("product_or_service") || "") || null,
-    purchase_month: String(formData.get("purchase_month") || "") || null,
-    sort_order: await topSortOrder("testimonios"),
-  });
-  if (error) throw new Error(error.message);
-  revalidatePath("/admin/testimonios");
-  revalidatePath("/");
+/**
+ * Devuelve { error } en vez de hacer throw: un error tirado (throw) desde una
+ * Server Action llega al cliente redactado en producción ("An error occurred
+ * in the Server Components render..."), así que el mensaje real de Postgrest/
+ * Supabase (ej. una violación de RLS o de un constraint) queda invisible para
+ * quien está usando el panel. Devolviéndolo como dato normal, el mensaje
+ * llega intacto y el formulario lo puede mostrar tal cual.
+ */
+export async function createTestimonio(formData: FormData): Promise<{ error?: string }> {
+  try {
+    await requireAdmin();
+    const supabase = await createClient();
+    const { error } = await supabase.from("testimonios").insert({
+      client_name: String(formData.get("client_name")),
+      quote: String(formData.get("quote")),
+      photo_url: String(formData.get("photo_url") || "") || null,
+      rating: Number(formData.get("rating")) || null,
+      product_or_service: String(formData.get("product_or_service") || "") || null,
+      purchase_month: String(formData.get("purchase_month") || "") || null,
+      sort_order: await topSortOrder("testimonios"),
+    });
+    if (error) return { error: error.message };
+    revalidatePath("/admin/testimonios");
+    revalidatePath("/");
+    return {};
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Error desconocido." };
+  }
 }
 
 export async function reorderTestimonios(orderedIds: string[]) {
@@ -358,23 +372,28 @@ export async function deleteTestimonio(id: string) {
   revalidatePath("/");
 }
 
-export async function updateTestimonio(id: string, formData: FormData) {
-  await requireAdmin();
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("testimonios")
-    .update({
-      client_name: String(formData.get("client_name")),
-      quote: String(formData.get("quote")),
-      photo_url: String(formData.get("photo_url") || "") || null,
-      rating: Number(formData.get("rating")) || null,
-      product_or_service: String(formData.get("product_or_service") || "") || null,
-      purchase_month: String(formData.get("purchase_month") || "") || null,
-    })
-    .eq("id", id);
-  if (error) throw new Error(error.message);
-  revalidatePath("/admin/testimonios");
-  revalidatePath("/");
+export async function updateTestimonio(id: string, formData: FormData): Promise<{ error?: string }> {
+  try {
+    await requireAdmin();
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("testimonios")
+      .update({
+        client_name: String(formData.get("client_name")),
+        quote: String(formData.get("quote")),
+        photo_url: String(formData.get("photo_url") || "") || null,
+        rating: Number(formData.get("rating")) || null,
+        product_or_service: String(formData.get("product_or_service") || "") || null,
+        purchase_month: String(formData.get("purchase_month") || "") || null,
+      })
+      .eq("id", id);
+    if (error) return { error: error.message };
+    revalidatePath("/admin/testimonios");
+    revalidatePath("/");
+    return {};
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Error desconocido." };
+  }
 }
 
 function slugify(text: string): string {
@@ -943,4 +962,76 @@ export async function reorderGaleriaFotos(orderedIds: string[]) {
   await requireAdmin();
   await reorderTable("galeria_fotos", orderedIds);
   revalidatePath("/admin/galeria");
+}
+
+/**
+ * Novedades y promos de la home. create/update devuelven { error } en vez de
+ * hacer throw por el mismo motivo que createTestimonio: en producción Next.js
+ * oculta el mensaje de los errores tirados desde una Server Action.
+ */
+export async function createAnnouncement(formData: FormData): Promise<{ error?: string }> {
+  try {
+    await requireAdmin();
+    const supabase = await createClient();
+    const { error } = await supabase.from("announcements").insert({
+      tag: String(formData.get("tag") ?? ""),
+      title: String(formData.get("title") ?? ""),
+      href: String(formData.get("href") || "").trim() || null,
+      color: String(formData.get("color") || "lila-suave"),
+      sort_order: await topSortOrder("announcements"),
+    });
+    if (error) return { error: error.message };
+    revalidatePath("/admin/novedades");
+    revalidatePath("/");
+    return {};
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Error desconocido." };
+  }
+}
+
+export async function updateAnnouncement(id: string, formData: FormData): Promise<{ error?: string }> {
+  try {
+    await requireAdmin();
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("announcements")
+      .update({
+        tag: String(formData.get("tag") ?? ""),
+        title: String(formData.get("title") ?? ""),
+        href: String(formData.get("href") || "").trim() || null,
+        color: String(formData.get("color") || "lila-suave"),
+      })
+      .eq("id", id);
+    if (error) return { error: error.message };
+    revalidatePath("/admin/novedades");
+    revalidatePath("/");
+    return {};
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Error desconocido." };
+  }
+}
+
+export async function toggleAnnouncementActive(id: string, isActive: boolean) {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { error } = await supabase.from("announcements").update({ is_active: isActive }).eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/novedades");
+  revalidatePath("/");
+}
+
+export async function deleteAnnouncement(id: string) {
+  await requireAdmin();
+  const admin = createAdminClient();
+  const { error } = await admin.from("announcements").delete().eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/novedades");
+  revalidatePath("/");
+}
+
+export async function reorderAnnouncements(orderedIds: string[]) {
+  await requireAdmin();
+  await reorderTable("announcements", orderedIds);
+  revalidatePath("/admin/novedades");
+  revalidatePath("/");
 }

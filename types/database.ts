@@ -134,6 +134,17 @@ export type Testimonio = {
   created_at: string;
 };
 
+export type Announcement = {
+  id: string;
+  tag: string;
+  title: string;
+  href: string | null;
+  color: string;
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
+};
+
 export type TiendaCategoria = {
   id: string;
   title: string;
@@ -302,6 +313,7 @@ export type Database = {
       servicios: Table<Servicio>;
       packs: Table<Pack>;
       testimonios: Table<Testimonio>;
+      announcements: Table<Announcement>;
       blog_posts: Table<BlogPost>;
       colorimetria_posts: Table<ColorimetriaPost>;
       faqs: Table<Faq>;

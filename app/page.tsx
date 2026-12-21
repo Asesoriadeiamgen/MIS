@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
-import { BUTTON_PRIMARY, BUTTON_OUTLINE } from "@/lib/ui";
+import { BUTTON_PRIMARY, BUTTON_OUTLINE, RICH_TEXT } from "@/lib/ui";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
+import { novedadColorClass } from "@/lib/novedades";
 import {
   IconPerfil,
   IconServicio,
@@ -38,6 +40,13 @@ const SECTIONS = [
 
 export default async function Home() {
   const supabase = await createClient();
+  const { data: announcements } = await supabase
+    .from("announcements")
+    .select("*")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("id", { ascending: true });
+
   const { data: testimonios } = await supabase
     .from("testimonios")
     .select("*")
@@ -78,6 +87,44 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {announcements && announcements.length > 0 && (
+        <section className="mx-auto max-w-5xl px-4 pt-10">
+          <p className="mb-4 text-xs font-medium uppercase tracking-widest text-[#1a1a1a]/50">
+            Novedades y promos
+          </p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+            {announcements.map((a) => {
+              const content = (
+                <>
+                  <div
+                    className={`mb-2 inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-widest text-[#1a1a1a] ${RICH_TEXT}`}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(a.tag) }}
+                  />
+                  <div
+                    className={`font-serif text-lg ${RICH_TEXT}`}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(a.title) }}
+                  />
+                </>
+              );
+              const cardClass = `rounded-sm border border-black/10 ${novedadColorClass(a.color)} px-5 py-5`;
+              return a.href ? (
+                <Link
+                  key={a.id}
+                  href={a.href}
+                  className={`${cardClass} transition hover:-translate-y-0.5 hover:shadow-sm`}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <div key={a.id} className={cardClass}>
+                  {content}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-5xl px-4 pb-14 pt-4">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
