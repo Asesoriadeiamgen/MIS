@@ -220,6 +220,44 @@ html.publico .wrap{padding-block:8px 24px}
 .cta-pub .actions{justify-content:center}
 a.btn{text-decoration:none;display:inline-block}
 @media print{.cta-pub .actions{display:none}}
+/* Objetivo, formalidad, sí vs. no, rostro y lámina */
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+.pills button:hover,.facepick button:hover{border-color:var(--accent)}
+.pills button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.facepick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facepick button{font:inherit;font-size:11.5px;line-height:1.25;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 4px;cursor:pointer;display:grid;gap:4px;justify-items:center}
+.facepick svg{width:44px;height:56px;display:block}
+.facepick path,.face-big path{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.facepick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.facepick button[aria-pressed="true"] path,.face-big path{stroke:var(--accent)}
+.face-big{width:76px;height:96px;display:block;margin:0 auto 6px}
+.marca{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px 28px;margin:4px 0 6px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.mrow.meta{font-weight:600;color:var(--accent)}
+.pips{display:flex;gap:4px}
+.pips i{width:20px;height:8px;border-radius:4px;background:var(--line)}
+.pips i.on{background:var(--muted)}
+.mrow.meta .pips i.on{background:var(--accent)}
+.niveles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}
+.niveles span{font-size:11.5px;line-height:1.25;color:var(--muted);border-top:6px solid var(--line);padding-top:6px;overflow-wrap:anywhere}
+.niveles span.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.pares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:22px 18px}
+.par>b{display:block;font-family:var(--display);font-weight:400;font-size:18px;margin-bottom:8px}
+.par>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.par figure{margin:0;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg)}
+.par svg,.look svg{display:block;width:100%;max-width:130px;height:auto;margin:0 auto 8px}
+.par figcaption{font-size:12.5px;line-height:1.4}
+.par figcaption b{display:block;color:var(--ok);font-size:13px}
+.par figure.mal figcaption b{color:var(--warn)}
+.lam-foto{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:center;margin:10px 0}
+.lam-foto canvas{width:160px;height:196px;border-radius:6px;display:block}
+.lam-foto label{margin-bottom:8px}
+.lam-foto input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.lam-foto{grid-template-columns:110px minmax(0,1fr)}.lam-foto canvas{width:110px;height:135px}}
+#lamImg{display:block;width:100%;height:auto;border:1px solid var(--line);margin:14px 0 10px}
+label.btn{display:inline-block}
+@media print{.lamina{display:none!important}.par,.look,.niveles,.marca{break-inside:avoid;page-break-inside:avoid}}
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
@@ -350,6 +388,31 @@ a.btn{text-decoration:none;display:inline-block}
   </fieldset>
 
   <fieldset>
+    <legend>Rostro (opcional)</legend>
+    <div class="facepick" id="facepick" role="group" aria-label="Elegí la forma de tu rostro"></div>
+    <input type="hidden" id="rostro" value="">
+    <p class="hint" id="rostroHint"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>¿Qué querés transmitir?</legend>
+    <p class="hint">Elegí uno o dos. El informe ajusta colores, prendas y formalidad a ese objetivo.</p>
+    <div class="pills" id="objpick" role="group" aria-label="Qué querés transmitir"></div>
+    <input type="hidden" id="objetivos" value="">
+    <label for="contexto">¿Dónde lo vas a usar más?
+      <select id="contexto">
+        <option value="">Elegí…</option>
+        <option value="casa">Trabajo desde casa o vida diaria</option>
+        <option value="creativo">Ambiente creativo o informal</option>
+        <option value="publico">Atención a clientes o pacientes</option>
+        <option value="oficina">Oficina</option>
+        <option value="evento">Eventos y presentaciones</option>
+        <option value="corporativo">Empresa o ámbito muy formal</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset>
     <legend>Notas</legend>
     <label for="notas">Observaciones de la sesión (se guardan con la ficha)
       <textarea id="notas" placeholder="Ej.: prefiere no usar escotes, trabaja en oficina, evento el 12/11…"></textarea>
@@ -365,6 +428,7 @@ a.btn{text-decoration:none;display:inline-block}
     <button type="button" class="btn ghost" id="copiar">Copiar informe</button>
     <button type="button" class="btn ghost" id="verInforme">Ver informe ↓</button>
   </div>
+  <div id="pdfOut" role="status" style="display:grid;gap:6px;justify-items:start"></div>
   <button type="button" class="mini" id="formFichas">Ver todas mis fichas</button>
 </form>
 
@@ -876,6 +940,8 @@ function render(){
    ? [`Blazer ${ns[0][0].toLowerCase()}`,`Pantalón recto ${ns[0][0].toLowerCase()}`,`Pantalón ${ns[1][0].toLowerCase()}`,`Jean oscuro`,`Camisa ${ns[2][0].toLowerCase()}`,`Blusa ${cs[0][0].toLowerCase()}`,`Remera ${cs[1][0].toLowerCase()}`,`Sweater ${cs[2][0].toLowerCase()}`,`Falda o vestido según tu cuerpo (${C.vest[0].toLowerCase()})`,`Abrigo largo ${ns[1][0].toLowerCase()}`,`${A.pf[A.pf.length-1]}`,`${gx(A,"acc")[0]}`]
    : [`Saco ${ns[0][0].toLowerCase()}`,`Pantalón de vestir ${ns[0][0].toLowerCase()}`,`Chino ${ns[1][0].toLowerCase()}`,`Jean oscuro`,`Camisa ${ns[2][0].toLowerCase()}`,`Camisa ${cs[0][0].toLowerCase()}`,`Remera ${cs[1][0].toLowerCase()}`,`Sweater ${cs[2][0].toLowerCase()}`,`Campera ${ns[1][0].toLowerCase()}`,`Abrigo ${ns[0][0].toLowerCase()}`,`${A.pm[A.pm.length-1]}`,`${gx(A,"acc")[0]}`];
 
+ const E=calcExtra({A,B,k1:$("arq1").value,k2:$("arq2").value,g,best,neu:neuC,no:noC,metal:P.metal,sKey,cuerpo:$("cuerpo").value,prendas,acc:gx(A,"acc")});
+
  $("informe").innerHTML=`
  <section class="card hero">
   ${BRAND.logoInforme?`<img class="rlogo" src="${BRAND.logoInforme}" alt="${esc(BRAND.marca||"")}">`:""}
@@ -892,6 +958,8 @@ function render(){
   </div>
  </section>
 
+ ${secObjetivo(E)}
+
  <section class="card">
   <h3>Paleta personal</h3>
   <p class="sub">${esc(sKey)}: ${esc(dC)} ${$("estacion").value==="auto"?"Calculada a partir de ojos, pelo, piel y subtono; conviene confirmarla con prueba de telas frente al rostro.":""}</p>
@@ -900,6 +968,8 @@ function render(){
   <div class="avoid"><h4>Lejos del rostro</h4>${sw(noC)}</div>
   <p class="sub" style="margin-top:12px"><b>Para tu arquetipo:</b> ${esc(male&&COLOR_M[baseK]?COLOR_M[baseK]:A.color)}</p>
  </section>
+
+ ${secSiNo(E)}
 
  <section class="card">
   <h3>Prendas y texturas</h3>
@@ -924,6 +994,10 @@ function render(){
   <h4>Según tu altura</h4>${li((g==="m"?ALTURA_M:ALTURA)[alt])}
  </section>
 
+ ${secRostro(E)}
+
+ ${secConj(E)}
+
  <section class="card">
   <h3>Looks sugeridos</h3>
   <p class="sub">Combinan prendas de tu arquetipo con colores de tu paleta. Adaptá los cortes a tu tipo de cuerpo.</p>
@@ -940,9 +1014,10 @@ function render(){
   <h3>Ajustes por edad</h3>
   ${li((g==="m"?EDAD_M:EDAD)[edad])}
  </section>
+ ${secLamina()}
  ${(BRAND.firmaInforme||(BRAND.contacto&&(BRAND.contacto.whatsapp||BRAND.contacto.instagram||BRAND.contacto.web)))?`<section class="card firma">${BRAND.firmaInforme?`<b>${esc(BRAND.firmaInforme)}</b>`:""}${BRAND.contacto.whatsapp?`<span>WhatsApp: ${esc(BRAND.contacto.whatsapp)}</span>`:""}${BRAND.contacto.instagram?`<span>Instagram: ${esc(BRAND.contacto.instagram)}</span>`:""}${BRAND.contacto.web?`<span>${esc(BRAND.contacto.web)}</span>`:""}</section>`:""}`;
 
- brandText($("informe"));
+ brandText($("informe")); drawLamina();
  lastText=[`INFORME DE ESTILO${nombre?" — "+nombre:""}`,
   `${A.n}${B?" + "+B.n:""} · ${A.estilo} · Estación: ${sKey} · Cuerpo: ${C.n} · Edad: ${edadTxt} · Altura: ${altTxt}`,
   ``,`ESENCIA: ${gx(A,"esencia")}`,``,
@@ -951,7 +1026,7 @@ function render(){
   B?`TOQUE ${B.n.toUpperCase()}: ${toques.join("; ")}`:"",`SOMBRA A CUIDAR: ${gx(A,"sombra")}`,``,
   `CORTES (${C.n}) — ${C.obj}`,`Arriba: ${C.arriba.join("; ")}`,`Abajo: ${C.abajo.join("; ")}`,`Conjuntos: ${C.vest.join("; ")}`,`Evitar: ${C.no.join("; ")}`,`Altura: ${(g==="m"?ALTURA_M:ALTURA)[alt].join("; ")}`,``,
   `LOOKS`,...A.looks[g].map((s,i)=>`${occ[i]}: ${lk(s)}`),``,
-  `CÁPSULA: ${capsula.join("; ")}`,``,`EDAD: ${(g==="m"?EDAD_M:EDAD)[edad].join("; ")}`,$("notas").value.trim()?`\nNOTAS: ${$("notas").value.trim()}`:""].filter(x=>x!==null).join("\n");
+  `CÁPSULA: ${capsula.join("; ")}`,``,`EDAD: ${(g==="m"?EDAD_M:EDAD)[edad].join("; ")}`,$("notas").value.trim()?`\nNOTAS: ${$("notas").value.trim()}`:""].filter(x=>x!==null).join("\n")+"\n"+textoExtra(E);
  lastText=brandStr(lastText)+(BRAND.firmaInforme?"\n\n— "+BRAND.firmaInforme:"")+(BRAND.contacto&&BRAND.contacto.whatsapp?"\nWhatsApp: "+BRAND.contacto.whatsapp:"")+(BRAND.contacto&&BRAND.contacto.instagram?"\nInstagram: "+BRAND.contacto.instagram:"")+(BRAND.contacto&&BRAND.contacto.web?"\n"+BRAND.contacto.web:"");
 }
 
@@ -961,20 +1036,401 @@ $("copiar").addEventListener("click",()=>{
  const fb=()=>{let ta=document.querySelector("textarea.fallback");if(!ta){ta=document.createElement("textarea");ta.className="fallback";ta.setAttribute("aria-label","Texto del informe");$("ficha").appendChild(ta);}ta.value=lastText;ta.select();toast("Seleccioná y copiá el texto");};
  try{navigator.clipboard.writeText(lastText).then(()=>toast("Informe copiado"),fb);}catch(e){fb();}
 });
-$("pdf").addEventListener("click",()=>{
+/* ===== Guardar archivos (PDF e imagen) ===== */
+async function guardarArchivo(blob,nombre){
+ if(window.claude&&claude.use){ // vista previa dentro de Claude
+  const d=await claude.use("downloads"); if(!d) throw new Error("sin descargas");
+  await d.save({filename:nombre,data:blob}); return;
+ }
+ const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+const nombreLimpio=()=>$("nombre").value.trim().replace(/[^\p{L}\p{N} _-]/gu,"");
+const cargarJs=src=>new Promise((ok,mal)=>{if(document.querySelector(`script[data-lib="${src}"]`))return ok();const s=document.createElement("script");s.src=src;s.dataset.lib=src;s.onload=ok;s.onerror=()=>{s.remove();mal(new Error(src));};document.head.appendChild(s);});
+/* Arma el PDF tarjeta por tarjeta; si una no entra en la hoja, corta en un renglón en blanco */
+async function hacerPdf(avance){
+ await cargarJs("vendor/html2canvas.min.js"); await cargarJs("vendor/jspdf.umd.min.js");
+ const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true}), MX=12,MY=12,AW=186,AH=273,ANCHO=880,ESC=2,SEP=4;
+ const cards=[...document.querySelectorAll("#informe>.card:not(.lamina)")]; let y=MY,primera=true;
+ for(let i=0;i<cards.length;i++){
+  avance(i+1,cards.length);
+  cards[i].dataset.pdf="1";
+  let c; try{c=await html2canvas(cards[i],{scale:ESC,backgroundColor:"#ffffff",logging:false,windowWidth:ANCHO,ignoreElements:e=>e.id==="ficha"||e.id==="quiz"||e.id==="panel"||e.id==="lamina"||(e.classList&&(e.classList.contains("topbar")||e.classList.contains("toast"))),
+   onclone:(d,el)=>{const s=d.createElement("style");s.textContent=`*{animation:none!important;transition:none!important}.wrap{max-width:none!important;padding:0!important}.grid,.report{display:block!important}#informe>.card{display:none!important;width:${ANCHO}px!important;box-sizing:border-box}#informe>.card[data-pdf]{display:block!important}#informe>.card.hero[data-pdf],#informe>.card.firma[data-pdf]{display:grid!important}.cta-pub .actions{display:none!important}.cta-pub .sub{max-width:none}.capsule div::before{content:none!important}.capsule div>span{font-family:var(--display);color:var(--accent)}.pares{grid-template-columns:repeat(3,minmax(0,1fr))!important}.looks{grid-template-columns:repeat(3,minmax(0,1fr))!important}.niveles span{overflow-wrap:normal}`;d.head.appendChild(s);
+    el.querySelectorAll(".capsule html2canvaspseudoelement").forEach(x=>x.remove());
+    el.querySelectorAll(".face-big").forEach(v=>{const w=d.createElement("div");w.style.cssText="width:66px;height:84px;margin:0 auto 6px";v.replaceWith(w);const i=d.createElement("canvas");i.width=132;i.height=168;i.style.cssText="width:66px;height:84px;display:block";const g=i.getContext("2d");g.scale(3,3);g.strokeStyle=BRAND.colores&&BRAND.colores.accent||"#7A2E4D";g.lineWidth=1.6;g.stroke(new Path2D(v.querySelector("path").getAttribute("d")));w.appendChild(i);});
+    el.querySelectorAll(".capsule>div").forEach((x,n)=>{const q=d.createElement("span");q.textContent=String(n+1).padStart(2,"0");x.prepend(q);});
+    el.querySelectorAll(".par svg,.look svg").forEach(v=>{v.style.cssText="display:block;width:96px;height:196px;max-width:none;margin:0 auto 8px";});}});}
+  finally{delete cards[i].dataset.pdf;}
+  const k=AW/c.width, hoja=Math.floor(AH/k); let desde=0;
+  while(desde<c.height){
+   let resto=c.height-desde, libre=Math.floor((MY+AH-y)/k), alto;
+   if(resto<=libre) alto=resto;
+   else if(resto<=hoja||libre<hoja*.3){ if(y>MY){pdf.addPage();y=MY;continue;} alto=Math.min(resto,hoja); }
+   else alto=libre;
+   if(alto<resto){ // subir hasta una franja de un solo color
+    const g=c.getContext("2d"),alt0=Math.floor(alto*.45),tira=g.getImageData(8,desde+alt0,c.width-16,alto-alt0).data,w=c.width-16;let run=0,corte=0;
+    for(let f=alto-alt0-1;f>0;f--){let liso=true;const o=f*w*4;for(let p=4;p<w*4;p+=8)if(Math.abs(tira[o+p]-tira[o])+Math.abs(tira[o+p+1]-tira[o+1])>8){liso=false;break;}
+     run=liso?run+1:0;if(run>=14*ESC){corte=alt0+f+7*ESC;break;}}
+    if(corte) alto=corte;
+   }
+   const t=document.createElement("canvas");t.width=c.width;t.height=alto;t.getContext("2d").drawImage(c,0,desde,c.width,alto,0,0,c.width,alto);
+   pdf.addImage(t.toDataURL("image/jpeg",.9),"JPEG",MX,y,AW,alto*k,undefined,"FAST");
+   y+=alto*k; desde+=alto; t.width=t.height=0;
+   if(desde<c.height){pdf.addPage();y=MY;}
+  }
+  y+=SEP; c.width=c.height=0;
+ }
+ const n=pdf.getNumberOfPages();for(let i=1;i<=n;i++){pdf.setPage(i);pdf.setFontSize(8);pdf.setTextColor(120);pdf.text(`${BRAND.marca||""}  |  ${i} de ${n}`,105,292,{align:"center"});}
+ return pdf.output("blob");
+}
+$("pdf").addEventListener("click",async()=>{
  if(!lastText){toast("Completá la ficha primero");return;}
- const t0=document.title, n=$("nombre").value.trim();
- document.title=`Informe de estilo${n?" - "+n:""}`;
- const back=()=>{document.title=t0;window.removeEventListener("afterprint",back);};
- window.addEventListener("afterprint",back); setTimeout(back,60000);
- toast("Elegí «Guardar como PDF» en la ventana que se abre");
- setTimeout(()=>window.print(),300);
+ const b=$("pdf"),out=$("pdfOut"),n=nombreLimpio(),nom=`Informe de estilo${n?" - "+n:""}.pdf`; b.disabled=true; out.textContent="";
+ let blob=null;
+ try{ blob=await hacerPdf((i,t)=>{b.textContent=`Preparando ${i} de ${t}…`;}); }catch(e){console.warn(e);}
+ b.disabled=false; b.textContent="Guardar PDF";
+ if(!blob){ if(window.claude&&claude.use) out.textContent="No se pudo crear el PDF. Probá de nuevo."; else window.print(); return; }
+ out.innerHTML=`<p class="hint">Tu PDF está listo. Si no se guardó solo, tocá acá:</p><button type="button" class="mini primary">Guardar el PDF</button><p class="hint" hidden>Si entraste desde Instagram o Facebook, abrí esta página en Chrome o Safari para poder guardarlo.</p>`;
+ const ir=async()=>{try{await guardarArchivo(blob,nom);}catch(e){}};
+ out.querySelector("button").addEventListener("click",ir);
+ if(/Instagram|FBAN|FBAV/i.test(navigator.userAgent)) out.lastElementChild.hidden=false;
+ await ir();
 });
 $("verInforme").addEventListener("click",()=>$("informe").scrollIntoView({behavior:"smooth"}));
 document.querySelectorAll('input[name=genero]').forEach(r=>r.addEventListener("change",()=>{if(typeof quizEl!=="undefined"&&!quizEl.hidden){Q={mode:null,i:0,ans:[]};drawQuiz();}const map={reloj:"trapecio",trapecio:"reloj"};fillCuerpo(map[$("cuerpo").value]||$("cuerpo").value);render();}));
 let rq=0; const renderSoon=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>render());};
 $("ficha").addEventListener("input",e=>{if(e.target.tagName!=="SELECT")renderSoon();});
 $("ficha").addEventListener("change",renderSoon);
+
+/* ===== Objetivo de imagen, formalidad, sí vs. no, rostro y lámina ===== */
+const ATR=["profesionalismo","autoridad","confianza","lujo","liderazgo","creatividad","cercania","ventas"];
+/* Cuánto transmite cada arquetipo (1 a 5), en el orden de ATR */
+const ATR_ARQ={inocente:[3,1,4,2,1,2,5,3],huerfano:[2,1,4,1,1,2,5,3],guerrero:[4,5,3,2,5,2,2,4],bienhechor:[3,2,5,2,2,2,5,4],amante:[2,2,3,5,2,4,4,4],destructor:[1,3,2,2,3,5,1,2],
+ sabio:[5,4,5,3,3,2,3,3],mago:[2,3,3,4,3,5,2,3],soberano:[5,5,4,5,5,2,1,4],bufon:[1,1,3,1,2,5,5,4],explorador:[2,2,4,1,3,4,4,3],creador:[2,2,3,3,2,5,3,3]};
+/* off: ajuste de formalidad · col: tonos [capa, arriba, abajo, detalle] · si/no: dibujo */
+const OBJ={
+ profesionalismo:{n:"Profesionalismo",off:1,col:["oscuro","claro","oscuro","profundo"],
+  regla:"Base neutra y un solo color de acento. {oscuro} con {claro} es tu combinación más segura.",
+  f:["Blazer de buen calce","Camisa o blusa lisa","Pantalón recto planchado"],m:["Saco de buen calce","Camisa lisa planchada","Pantalón de vestir recto"],
+  accF:"bolso estructurado y joyas pequeñas",accM:"cinturón y zapatos del mismo tono",no:["Prendas arrugadas o con desgaste","Más de tres colores a la vez","Transparencias en el trabajo"],
+  si:{capa:"blazer",cuello:"v",abajo:"recto"},siT:"Líneas limpias, base neutra y buen calce.",mal:{ancho:1,cuello:"redondo",abajo:"chupin"},malT:"Prenda grande y sin forma: se ve improvisado."},
+ autoridad:{n:"Autoridad",off:1,col:["oscuro","claro","oscuro","profundo"],
+  regla:"Contraste alto: {oscuro} cerca de {claro}. Cuanto más contraste dentro de tu paleta, más autoridad.",
+  f:["Blazer de hombro marcado","Traje sastre","Cuello alto o camisa cerrada"],m:["Saco de hombro estructurado","Traje oscuro","Camisa de cuello firme"],
+  accF:"reloj de presencia y aros discretos",accM:"reloj de presencia y zapatos lustrados",no:["Tejidos blandos sin estructura","Estampados pequeños e infantiles","Tonos pastel de pies a cabeza"],
+  si:{capa:"blazer",cuello:"v",abajo:"recto"},siT:"Hombro definido y contraste alto.",mal:{ancho:1,cuello:"redondo",abajo:"recto",tono:"suave"},malT:"Tejido blando y tonos claros sin contraste."},
+ confianza:{n:"Confianza",off:0,col:["medio","claro","oscuro","azul"],
+  regla:"Azules, verdes y neutros medios de tu paleta. Evitá contrastes muy duros.",
+  f:["Blazer suave o cárdigan estructurado","Blusa lisa de color claro","Pantalón recto"],m:["Saco sin rigidez","Camisa clara","Chino recto"],
+  accF:"una joya con significado, siempre visible",accM:"reloj clásico de cuero",no:["Anteojos oscuros en encuentros","Brillos o logos grandes","Cambios bruscos de estilo entre un día y otro"],
+  si:{capa:"blazer",cuello:"v",abajo:"recto"},siT:"Capa abierta y tonos serenos.",mal:{capa:"cerrado",cuello:"alto",abajo:"recto",tono:"oscuro"},malT:"Todo cerrado y oscuro: marca distancia."},
+ lujo:{n:"Lujo",off:1,col:["medio","claro","medio","profundo"],
+  regla:"Tono sobre tono: {claro} con {medio}. Una sola familia de color se ve más cara que muchas.",
+  f:["Abrigo de paño o blazer impecable","Blusa de seda o satén mate","Pantalón de caída perfecta"],m:["Abrigo de paño","Sweater de cachemira o merino","Pantalón de lana fina"],
+  accF:"un bolso de cuero noble sin logo visible",accM:"mocasines de cuero noble",no:["Logos grandes","Telas con brillo sintético","Demasiados accesorios juntos"],
+  si:{capa:"largo",cuello:"v",abajo:"recto"},siT:"Tono sobre tono y largo que cae bien.",mal:{cuello:"redondo",abajo:"chupin",rayas:1},malT:"Muchos elementos que compiten entre sí."},
+ liderazgo:{n:"Liderazgo",off:1,col:["profundo","claro","oscuro","vivo"],
+  regla:"Una prenda principal en {profundo} sobre base neutra: se te identifica rápido en un grupo.",
+  f:["Blazer de color profundo","Top liso de buena tela","Pantalón de tiro alto"],m:["Saco de color profundo","Camisa o remera lisa de calidad","Pantalón de vestir"],
+  accF:"una pieza firma que repitas siempre",accM:"un reloj o anteojos que sean tu firma",no:["Vestirte igual que todo el equipo","Tacos o calzado que te hagan caminar con inseguridad","Prendas que tengas que acomodar"],
+  si:{capa:"blazer",cuello:"v",abajo:"recto"},siT:"Un color profundo que te distingue.",mal:{cuello:"redondo",abajo:"recto",tono:"medio"},malT:"Correcto, pero pasa desapercibido."},
+ creatividad:{n:"Creatividad",off:-1,col:["vivo","claro","profundo","suave"],
+  regla:"Una combinación inesperada: {vivo} con {profundo}. Dejá el resto liso.",
+  f:["Una pieza de diseño o de corte asimétrico","Bloques de color","Pantalón amplio"],m:["Camisa o saco de corte especial","Bloques de color","Pantalón con volumen"],
+  accF:"aros o anteojos de diseño",accM:"anteojos de diseño",no:["Todo neutro y clásico","Cuatro piezas llamativas a la vez","Copiar una tendencia tal cual"],
+  si:{capa:"blazer",cuello:"redondo",abajo:"palazzo"},siT:"Bloques de color y una silueta con carácter.",mal:{capa:"blazer",cuello:"v",abajo:"recto",tono:"oscuro"},malT:"Uniforme clásico: no muestra tu mirada."},
+ cercania:{n:"Cercanía",off:-1,col:["suave","claro","medio","vivo"],
+  regla:"Tonos medios y suaves: {suave} con {claro}. Poco contraste y texturas agradables.",
+  f:["Cárdigan o sweater de punto","Blusa de caída suave","Jean oscuro o pantalón cómodo"],m:["Sweater de punto","Camisa sin corbata","Jean oscuro o chino"],
+  accF:"un pañuelo o un color cálido cerca de la cara",accM:"mangas arremangadas y calzado de gamuza",no:["Traje oscuro completo","Hombros muy marcados","Telas rígidas"],
+  si:{capa:"cardigan",cuello:"redondo",abajo:"recto"},siT:"Punto suave y poco contraste.",mal:{capa:"cerrado",cuello:"alto",abajo:"recto",tono:"oscuro"},malT:"Rígido y oscuro: pone una barrera."},
+ ventas:{n:"Ventas",fr:"impulso para vender",off:0,col:["oscuro","vivo","oscuro","claro"],
+  regla:"Un color vivo cerca de la cara, {vivo}, sobre {oscuro}. Lleva la atención a tu mirada.",
+  f:["Blazer sobre blusa de color","Escote en V que despeje el cuello","Pantalón cómodo para moverte"],m:["Saco sobre camisa o remera de color","Cuello despejado","Pantalón cómodo para moverte"],
+  accF:"aros que iluminen la cara",accM:"un buen reloj y calzado impecable",no:["Vestirte mucho más formal que tu cliente","Accesorios que hagan ruido o distraigan","Colores apagados cerca de la cara"],
+  si:{capa:"blazer",cuello:"v",abajo:"recto"},siT:"Color vivo cerca de la cara.",mal:{capa:"blazer",cuello:"redondo",abajo:"recto",tono:"no"},malT:"Un color que apaga tu cara."}
+};
+const CTX_F={casa:2,creativo:2,publico:3,oficina:3,evento:4,corporativo:5};
+const NIVEL=["","Relajado","Casual cuidado","Casual de trabajo","Formal","Muy formal"];
+const NIVEL_T=["","Comodidad con prendas en buen estado y un detalle elegido.","Jean oscuro o pantalón simple, con una capa que ordene el conjunto.","Saco o blazer sin corbata ni taco obligatorio. Funciona casi en cualquier trabajo.","Sastrería, zapato cerrado y pocos accesorios.","Traje completo, telas nobles y terminaciones impecables."];
+const BASE_CONJ={
+ f:[0,["remera de buen algodón","jean recto","cárdigan","zapatillas limpias","cardigan"],["blusa simple","jean oscuro","saco sin estructura","mocasines","cardigan"],["blusa lisa","pantalón recto","blazer","mocasines o taco bajo","blazer"],["blusa de buena caída","pantalón de vestir","blazer estructurado","zapato cerrado","blazer"],["blusa de seda","pantalón de sastrería","saco del mismo traje","zapato cerrado de cuero","blazer"]],
+ m:[0,["remera de buen algodón","jean recto","campera liviana","zapatillas limpias","cardigan"],["camisa informal","jean oscuro","sweater abierto","zapatillas de cuero","cardigan"],["camisa lisa","chino","saco","mocasines","blazer"],["camisa de vestir","pantalón de vestir","saco estructurado","zapatos de cuero","blazer"],["camisa de vestir","pantalón de traje","saco del mismo traje","zapatos lustrados","blazer"]]};
+
+const ROSTRO={
+ ovalado:{n:"Ovalado",d:"M22 4C34 4 39 14 39 26C39 40 31 52 22 52C13 52 5 40 5 26C5 14 10 4 22 4Z",h:"Un poco más largo que ancho, con mandíbula suave.",obj:"Es una forma equilibrada: podés elegir por estilo.",
+  f:[["Bob a la altura del mentón","Largo con capas suaves","Pixie","Flequillo cortina"],["Recogido bajo pulido","Ondas suaves con raya al medio"],["Flequillo muy pesado que acorte la cara"]],
+  m:[["Clásico con raya al costado","Corto texturizado","Medio peinado hacia atrás"],["Peinado hacia atrás con poco volumen","Natural con textura"],["Flequillo muy largo que tape la frente"]],
+  len:"Casi todos los marcos, del mismo ancho que tu cara.",ac:"Cualquier forma de aros"},
+ redondo:{n:"Redondo",d:"M22 7C35 7 41 17 41 29C41 42 33 51 22 51C11 51 3 42 3 29C3 17 9 7 22 7Z",h:"Largo y ancho parecidos, mejillas llenas y mentón curvo.",obj:"Buscá altura arriba y líneas verticales a los costados.",
+  f:[["Bob largo por debajo del mentón","Capas largas","Pixie con volumen arriba","Flequillo al costado"],["Media cola con altura","Raya al costado"],["Bob redondo a la altura de las mejillas","Flequillo recto y corto"]],
+  m:[["Degradé con volumen arriba","Jopo con altura","Lados cortos con textura arriba"],["Peinado hacia arriba","Raya al costado marcada"],["Rapado parejo","Volumen a los costados"]],
+  len:"Marcos rectangulares o angulares.",ac:"Aros largos o angulares"},
+ cuadrado:{n:"Cuadrado",d:"M22 5C33 5 39 9 39 20L39 37C39 45 32 51 22 51C12 51 5 45 5 37L5 20C5 9 11 5 22 5Z",h:"Frente, pómulos y mandíbula de ancho similar, con ángulos.",obj:"Suavizá los ángulos con ondas y capas, o mostralos si querés más fuerza.",
+  f:[["Capas largas desde el mentón","Bob largo con ondas","Shag suave","Flequillo cortina"],["Ondas con raya al costado","Recogido con mechones sueltos"],["Bob recto a la altura de la mandíbula","Flequillo recto y denso"]],
+  m:[["Corto clásico con textura","Lados cortos, no rapados","Medio con movimiento"],["Textura natural","Raya al costado suave"],["Cortes muy cuadrados arriba"]],
+  len:"Marcos redondeados u ovalados.",ac:"Aros redondeados o curvos"},
+ alargado:{n:"Alargado",d:"M22 2C32 2 36 10 36 22L36 36C36 46 30 54 22 54C14 54 8 46 8 36L8 22C8 10 12 2 22 2Z",h:"Bastante más largo que ancho, con lados rectos.",obj:"Sumá ancho a los costados y evitá la altura arriba.",
+  f:[["Bob con volumen a los costados","Medio con ondas","Flequillo cortina o recto","Capas a la altura de los pómulos"],["Ondas anchas","Recogido bajo con volumen lateral"],["Muy largo y lacio con raya al medio","Recogidos altos y tirantes"]],
+  m:[["Medio con textura hacia los costados","Corto parejo","Flequillo corto texturizado"],["Raya al costado sin altura","Textura hacia adelante"],["Jopo alto","Lados rapados con mucho largo arriba"]],
+  len:"Marcos altos o con patillas decoradas.",ac:"Aros cortos, redondos o con volumen"},
+ corazon:{n:"Corazón",d:"M22 5C34 4 41 11 40 22C39 34 29 47 22 53C15 47 5 34 4 22C3 11 10 4 22 5Z",h:"Frente ancha y mentón fino.",obj:"Equilibrá con volumen a la altura del mentón.",
+  f:[["Bob a la altura del mentón o apenas más largo","Capas desde la mandíbula","Flequillo al costado","Largo con ondas en las puntas"],["Raya al costado con ondas bajas","Cola baja con mechones"],["Mucho volumen en la coronilla","Flequillo recto y corto"]],
+  m:[["Medio con textura","Lados no muy cortos","Flequillo al costado"],["Natural hacia el costado","Medio detrás de las orejas"],["Lados rapados con mucho volumen arriba"]],
+  len:"Marcos livianos o más anchos abajo.",ac:"Aros más anchos abajo, tipo gota"},
+ diamante:{n:"Diamante",d:"M22 3C29 5 34 13 40 26C36 40 28 50 22 53C16 50 8 40 4 26C10 13 15 5 22 3Z",h:"Pómulos marcados, frente y mentón más angostos.",obj:"Sumá ancho en la frente y en el mentón.",
+  f:[["Bob al mentón con textura","Flequillo cortina","Shag","Largo con capas bajas"],["Pelo detrás de las orejas","Media cola suave"],["Volumen justo en los pómulos","Todo tirante sin flequillo"]],
+  m:[["Medio con textura","Flequillo texturizado","Lados de largo medio"],["Hacia el costado con movimiento","Textura natural"],["Lados rapados al ras"]],
+  len:"Marcos ovalados o tipo ojo de gato.",ac:"Aros medianos, tipo gota o botón"}
+};
+
+/* Sí vs. no según el cuerpo (coherente con «Cortes para tu cuerpo») */
+const SV={
+ f:{reloj:[{cuello:"v",cinto:1,abajo:"recto"},"Cintura marcada y escote en V.",{ancho:1,cuello:"redondo",abajo:"recto"},"Prenda recta que borra la cintura."],
+  triangulo:[{cuello:"barco",abajo:"faldaA",cA:"claro",cB:"oscuro"},"Claro y escote barco arriba, falda en A oscura.",{cuello:"redondo",abajo:"chupin",cA:"oscuro",cB:"claro"},"Oscuro arriba y pantalón chupín claro."],
+  invertido:[{cuello:"v",abajo:"palazzo",cA:"oscuro",cB:"medio"},"V y tono oscuro arriba, volumen abajo.",{cuello:"barco",abajo:"chupin",cA:"claro",cB:"oscuro"},"Escote barco claro y chupín oscuro."],
+  rectangulo:[{cuello:"redondo",cinto:1,abajo:"faldaA"},"Cintura con cinturón y falda con vuelo.",{ancho:1,cuello:"redondo",abajo:"recto",mono:1},"Todo recto y del mismo largo."],
+  ovalo:[{capa:"largo",cuello:"v",abajo:"recto"},"Escote en V y capa larga abierta.",{cuello:"redondo",cinto:1,abajo:"chupin"},"Ajustado con cinturón en la cintura."]},
+ m:{trapecio:[{capa:"blazer",cuello:"v",abajo:"recto"},"Calce entallado sin apretar.",{ancho:1,cuello:"redondo",abajo:"palazzo"},"Muy holgado: esconde la figura."],
+  invertido:[{cuello:"v",abajo:"recto",cA:"oscuro",cB:"medio"},"Oscuro arriba, pantalón recto más claro.",{cuello:"redondo",rayas:1,abajo:"chupin"},"Rayas en el pecho y chupín."],
+  rectangulo:[{capa:"blazer",cuello:"v",abajo:"recto",cB:"oscuro"},"Hombro marcado y capas.",{ancho:1,cuello:"redondo",abajo:"palazzo"},"Recto y holgado, sin estructura."],
+  triangulo:[{capa:"blazer",cuello:"v",abajo:"recto",cC:"medio",cB:"oscuro"},"Hombro con estructura, pantalón oscuro.",{cuello:"redondo",abajo:"chupin",cB:"claro"},"Pantalón claro y ajustado."],
+  ovalo:[{capa:"blazer",cuello:"v",abajo:"recto",cC:"oscuro",cB:"oscuro"},"Saco abierto y tono continuo.",{cuello:"redondo",rayas:1,abajo:"recto"},"Rayas horizontales sobre el abdomen."]}
+};
+
+/* ---------- color ---------- */
+const rgbH=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lumH=h=>{const [r,g,b]=rgbH(h);return (r*.299+g*.587+b*.114)/255;};
+const satH=h=>{const c=rgbH(h),M=Math.max(...c),m=Math.min(...c);return M?(M-m)/M*(M/255):0;};
+const sombraH=(h,k)=>"#"+rgbH(h).map(v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k))).toString(16).padStart(2,"0")).join("");
+function tonos(best,neu,no){
+ const L=[...best].sort((a,b)=>lumH(a[1])-lumH(b[1])), S=[...best].sort((a,b)=>satH(b[1])-satH(a[1]));
+ const azul=best.find(x=>{const [r,g,b]=rgbH(x[1]);return b>r*1.15&&b>=g*.95;})||best.find(x=>{const [r,g]=rgbH(x[1]);return g>r;})||L[4];
+ const vivo=S[0], prof=L.find(x=>x[0]!==vivo[0]&&satH(x[1])>.12)||L[0];
+ return {oscuro:neu[3],medio:neu[1],claro:neu[0],vivo,profundo:prof,suave:[...best].sort((a,b)=>(lumH(b[1])-satH(b[1])*.7)-(lumH(a[1])-satH(a[1])*.7)).find(x=>x[0]!==vivo[0])||L[7],azul,no:no[0]};
+}
+
+/* ---------- figurín ---------- */
+const PIELES=["#F5DDCB","#EBC6A6","#CB9A72","#875A3C"], PELOS={rubioceniza:"#CBB68F",rubiodorado:"#D9AE5F",cobrizo:"#A94F27",castclaro:"#94683F",castmedio:"#6B4529",castoscuro:"#3E281B",negro:"#1D1A1B",canoso:"#BDBDC1"};
+function figurin(o){
+ const g=gen(), W=SIL[g][$("cuerpo").value]||SIL.f.rectangulo, cx=60, [sh,bu,wa,hi]=W.map(v=>v*.92);
+ const skin=PIELES[+$("piel").value||1], hair=PELOS[$("pelo").value]||"#6B4529";
+ const A=o.a||"#ccc",B=o.b||"#555",C=o.c||"#333", ln=h=>sombraH(h,lumH(h)<.3?.35:-.28), st=h=>`fill="${h}" stroke="${ln(h)}" stroke-width=".9" stroke-linejoin="round"`;
+ const sim=(R)=>{ // contorno simétrico suave
+  const cr=P=>{let d="";for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c;d+=` C${(b[0]+(c[0]-a[0])/6).toFixed(1)},${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)},${(c[1]-(e[1]-b[1])/6).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;}return d;};
+  const r=R.map(([x,y])=>[cx+x,y]), l=[...R].reverse().map(([x,y])=>[cx-x,y]);
+  return `M${r[0][0]},${r[0][1]}${cr(r)} L${l[0][0]},${l[0][1]}${cr(l)} Z`;};
+ const q=o.ancho?Math.max(sh,bu,hi)+3:0, w1=q||bu+1, w2=q||wa+(o.capa?2:1), w3=q||hi+1;
+ let s="";
+ // pelo de atrás, cuello y cabeza
+ if(g==="f") s+=`<path d="M46 20C44 4 76 4 74 20C75 29 77 36 73 41L47 41C43 36 45 29 46 20Z" fill="${hair}"/>`;
+ s+=`<path d="M55 27H65V41H55Z" fill="${sombraH(skin,-.08)}"/>`;
+ // piernas y calzado
+ const HEM={recto:[.84,.78,2.5],chupin:[.72,.5,3],palazzo:[1.12,1.3,1.5],faldaA:[.6,.55,3]}[o.abajo]||[.84,.78,2.5], kn=hi*HEM[0], he=hi*HEM[1], pc=(he+HEM[2])/2;
+ s+=[1,-1].map(k=>`<path d="M${cx+k*pc-5} 203h10q1 5 -1 5h-8q-2 0 -1 -5Z" fill="#2a2526"/>`).join("");
+ if(o.abajo==="faldaA"){s+=[1,-1].map(k=>`<path d="M${cx+k*(pc-4)} 158H${cx+k*(pc+5)}L${cx+k*(pc+3)} 204H${cx+k*(pc-3)}Z" fill="${skin}"/>`).join("");s+=`<path d="M${cx-wa-1} 90L${cx+wa+1} 90Q${cx+hi+3} 112 ${cx+hi+13} 166Q${cx} 172 ${cx-hi-13} 166Q${cx-hi-3} 112 ${cx-wa-1} 90Z" ${st(B)}/>`;}
+ else s+=[1,-1].map(k=>`<path d="M${cx} 104L${cx+k*(hi+.5)} 104Q${cx+k*(hi+.8)} 128 ${cx+k*kn} 160L${cx+k*he} 204L${cx+k*HEM[2]} 204L${cx+k*1.6} 160L${cx} 126Z" ${st(B)}/>`).join("");
+ // brazos
+ const mang=o.capa?C:A, bw=o.ancho||o.capa?10:8, bx=q||sh;
+ s+=[1,-1].map(k=>`<circle cx="${cx+k*(bx+7)}" cy="116" r="3.6" fill="${skin}"/><path d="M${cx+k*(sh-4)} 45Q${cx+k*(bx+4)} 46 ${cx+k*(bx+6)} 62L${cx+k*(bx+7+bw/2)} 112L${cx+k*(bx+7-bw/2)} 113L${cx+k*(sh-5)} 66Z" ${st(mang)}/>`).join("");
+ // prenda superior
+ const fin=o.abajo==="faldaA"&&!o.ancho?92:(o.ancho?122:(o.cinto?108:112)), wf=fin===92?wa+1:w3;
+ const tp=sim(fin===92?[[6,40],[sh,46],[w1,66],[wf,fin]]:[[6,40],[sh,46],[w1,66],[w2,90],[wf,fin]]);
+ const id="r"+Math.random().toString(36).slice(2,7);
+ s+=`<path d="${tp}" ${st(A)}/>`;
+ if(o.rayas) s+=`<clipPath id="${id}"><path d="${tp}"/></clipPath><g clip-path="url(#${id})">${[54,64,74,84,94,104].map(y=>`<rect x="10" y="${y}" width="100" height="4.2" fill="${sombraH(A,lumH(A)<.5?.6:-.5)}"/>`).join("")}</g>`;
+ if(o.cuello==="v") s+=`<path d="M53 39L60 60L67 39Z" fill="${skin}" stroke="${ln(A)}" stroke-width=".8"/>`;
+ else if(o.cuello==="barco") s+=`<path d="M42 43.5Q60 52 78 43.5L66 38H54Z" fill="${skin}"/><path d="M42 43.5Q60 52 78 43.5" fill="none" stroke="${ln(A)}" stroke-width=".8"/>`;
+ else if(o.cuello==="alto") s+=`<path d="M54 32H66L67 42H53Z" ${st(A)}/>`;
+ else s+=`<path d="M53 39Q60 50 67 39Z" fill="${skin}" stroke="${ln(A)}" stroke-width=".8"/>`;
+ if(o.corbata) s+=`<path d="M58 42H62L61.4 46L64 78L60 84L56 78L58.6 46Z" fill="${o.corbata}" stroke="${ln(o.corbata)}" stroke-width=".7"/>`;
+ if(o.cinto) s+=`<path d="M${cx-wa-1.5} 87H${cx+wa+1.5}V92H${cx-wa-1.5}Z" fill="${o.d||"#3a2b22"}"/><rect x="57" y="86.5" width="6" height="6" rx="1" fill="none" stroke="#d9c08a" stroke-width="1.2"/>`;
+ // capa abierta o cerrada
+ if(o.capa){
+  const L=o.capa==="largo"?164:o.capa==="cardigan"?124:120, ab=o.capa==="cerrado"?0:(o.capa==="blazer"?5:9), ho=o.capa==="blazer"||o.capa==="cerrado"?2:0;
+  s+=[1,-1].map(k=>`<path d="M${cx+k*7} 38L${cx+k*(sh+ho)} 45Q${cx+k*(bu+2)} 66 ${cx+k*(wa+3)} 90Q${cx+k*(hi+3)} 106 ${cx+k*(hi+(L>140?6:3))} ${L}L${cx+k*ab*1.2} ${L}L${cx+k*ab} 84Z" ${st(C)}/>`+
+   (o.capa==="blazer"||o.capa==="cerrado"||o.capa==="largo"?`<path d="M${cx+k*7} 38L${cx+k*14} 54L${cx+k*10.5} 57L${cx+k*Math.max(ab,1)} 84Z" fill="${sombraH(C,lumH(C)<.3?.12:-.1)}" stroke="${ln(C)}" stroke-width=".8"/>`:"")).join("");
+  if(o.capa==="blazer"||o.capa==="cerrado") s+=`<circle cx="${cx+Math.max(ab,1.5)+2}" cy="92" r="1.3" fill="${ln(C)}"/>`;
+ }
+ // cara y pelo
+ s+=`<ellipse cx="60" cy="19" rx="9.6" ry="12.4" fill="${skin}"/>`;
+ s+=g==="f"?`<path d="M60 4.5C48 4 46 15 48.5 27C50 18 55 14 62 10C66 14 70 18 71.5 27C74 15 72 5 60 4.5Z" fill="${hair}"/>`:`<path d="M49.6 18C47 6 55 2.5 62 4C71 4.5 73 11 70.4 18C69.5 13 67 11 60 11.5C54 11.5 51 13 49.6 18Z" fill="${hair}"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 104 212" width="104" height="212" aria-hidden="true">${s}</svg>`;
+}
+/* completa los colores de una figura con los tonos de la persona */
+const fig=(T,o,col)=>{const h=k=>T[k][1];return figurin(Object.assign({},o,{c:h(o.cC||(col&&col[0])||"oscuro"),a:h(o.cA||(col&&col[1])||"claro"),b:h(o.mono?(o.cA||(col&&col[1])||"claro"):(o.cB||(col&&col[2])||"oscuro")),d:h("profundo")}));};
+
+/* ---------- cálculo ---------- */
+const frase=k=>OBJ[k].fr||OBJ[k].n.toLowerCase();
+const objSel=()=>$("objetivos").value.split(",").filter(k=>OBJ[k]);
+let EX=null;
+function calcExtra(x){
+ const T=tonos(x.best,x.neu,x.no), os=objSel(), f=x.g==="f"?"f":"m", ctx=$("contexto").value;
+ const va=ATR_ARQ[x.A.base||x.k1], vb=x.B?ATR_ARQ[x.B.base||x.k2]:null;
+ const at=ATR.map((k,i)=>[k,Math.round(vb?va[i]*.7+vb[i]*.3:va[i])]);
+ let nivel=0;
+ if(os.length||ctx) nivel=Math.max(1,Math.min(5,(CTX_F[ctx]||3)+Math.round(os.length?os.reduce((s,k)=>s+OBJ[k].off,0)/os.length:0)));
+ const rep=t=>t.replace(/\{(\w+)\}/g,(_,k)=>T[k][0].toLowerCase());
+ const p=os[0]?OBJ[os[0]]:null, p2=os[1]?OBJ[os[1]]:null;
+ const pares=[];
+ pares.push({t:"El color cerca de tu cara",si:fig(T,{cuello:"redondo",abajo:"recto",cA:p&&p.col[1]==="vivo"?"vivo":"profundo",cB:"oscuro"}),siT:`${(p&&p.col[1]==="vivo"?T.vivo:T.profundo)[0]}: está en tu paleta.`,no:fig(T,{cuello:"redondo",abajo:"recto",cA:"no",cB:"oscuro"}),noT:`${T.no[0]}: conviene lejos del rostro.`});
+ const sv=SV[f][x.cuerpo];
+ if(sv) pares.push({t:"La silueta para tu cuerpo",si:fig(T,sv[0],["medio","profundo","oscuro"]),siT:sv[1],no:fig(T,sv[2],["medio","profundo","oscuro"]),noT:sv[3]});
+ if(p){const t=p.mal.tono;pares.push({t:`Para tu objetivo: ${p.n.toLowerCase()}`,si:fig(T,p.si,p.col),siT:p.siT,no:fig(T,p.mal,t?[t==="no"?"oscuro":t,t,t==="no"?"oscuro":t]:["medio","suave","medio"]),noT:p.malT});}
+ let conj=[];
+ if(p){
+  const mk=(n,occ,col,obj)=>{const b=BASE_CONJ[f][n],N=k=>T[k][0].toLowerCase(),ab=/^jean/.test(b[1]),traje=n===5,formalM=f==="m"&&n>3;
+   col=[...col]; if(traje) col[2]=col[0]; if(formalM) col[1]="claro";
+   const ck=occ==="Fotos y redes"?"vivo":"profundo", corb=formalM&&T[ck][0]!==T[col[0]][0]?T[ck]:null;
+   return {occ,nivel:n,cols:[T[col[0]],T[col[1]],...(ab||traje?[]:[T[col[2]]]),...(corb?[corb]:[])],svg:figurin({capa:b[4],cuello:formalM&&corb?"alto":(n>2?"v":"redondo"),corbata:corb&&corb[1],abajo:"recto",c:T[col[0]][1],a:T[col[1]][1],b:ab?"#2E3F5C":T[col[2]][1]}),
+    txt:`${b[0][0].toUpperCase()+b[0].slice(1)} ${N(col[1])}, ${b[1]}${ab?"":" "+N(col[2])} y ${b[2]}${traje?"":" "+N(col[0])}; ${b[3]}. Detalle: ${corb?`corbata o pañuelo ${corb[0].toLowerCase()}`:(f==="f"?obj.accF:obj.accM)}.`};};
+  const pr=n=>Math.max(1,Math.min(5,n));
+  conj=[mk(pr(nivel+1),"Reunión importante",p.col,p),mk(nivel,"Día a día",["medio",p.col[3]==="claro"?"suave":p.col[3],"oscuro"],p2||p),mk(nivel,"Fotos y redes",["oscuro","vivo","medio"],p)];
+ }
+ const R=ROSTRO[$("rostro").value]||null;
+ return EX={T,os,p,p2,at,nivel,rep,pares,conj,R,f,x,ctx};
+}
+
+/* ---------- secciones del informe ---------- */
+function secObjetivo(E){
+ if(!E.os.length&&!E.nivel) return `<section class="card"><h3>Tu marca personal</h3><p class="sub" style="margin:0">Elegí en la ficha qué querés transmitir y vas a ver acá cómo ajustar colores, prendas y nivel de formalidad.</p></section>`;
+ const val=k=>E.at.find(a=>a[0]===k)[1];
+ const alto=E.at.filter(a=>a[1]>=4).sort((a,b)=>b[1]-a[1]).slice(0,2).map(a=>OBJ[a[0]].n.toLowerCase());
+ return `<section class="card"><h3>${E.os.length?`Querés transmitir ${E.os.map(k=>esc(frase(k))).join(" y ")}`:"Tu marca personal"}</h3>
+  <p class="sub">Así se lee hoy tu estilo según ${E.x.B?"tus arquetipos":"tu arquetipo"}. Es una orientación, no una medición.</p>
+  <div class="marca">${E.at.map(([k,v])=>`<div class="mrow${E.os.includes(k)?" meta":""}"><span>${esc(OBJ[k].n)}</span><span class="pips" role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=v?"on":""}"></i>`).join("")}</span></div>`).join("")}</div>
+  ${E.os.map(k=>{const o=OBJ[k],v=val(k),r=alto.filter(a=>a!==o.n.toLowerCase());return `<h4>${esc(o.n)}</h4><p class="sub">${v>=4?`Ya es un punto fuerte de tu estilo. Sostenelo con estos detalles.`:`${r.length?`Tu estilo comunica sobre todo ${esc(r.join(" y "))}. `:""}Para sumar ${esc(o.n.toLowerCase())}, empezá por acá.`}</p>
+   <div class="cols"><div>${li(o[E.f])}</div><div>${li([E.rep(o.regla),"Detalle: "+(E.f==="f"?o.accF:o.accM)])}</div><div><b class="no">Evitá</b>${li(o.no)}</div></div>`;}).join("")}
+  <h4>Nivel de formalidad: ${NIVEL[E.nivel]}</h4>
+  <div class="niveles">${[1,2,3,4,5].map(i=>`<span class="${i===E.nivel?"on":""}">${NIVEL[i]}</span>`).join("")}</div>
+  <p class="sub">${NIVEL_T[E.nivel]}${E.ctx?"":" Si completás dónde lo vas a usar más, este nivel se ajusta."}</p></section>`;
+}
+const secSiNo=E=>`<section class="card"><h3>Sí y no, a simple vista</h3><p class="sub">Los dibujos usan tus colores y tu tipo de cuerpo.</p><div class="pares">${E.pares.map(p=>`<div class="par"><b>${esc(p.t)}</b><div><figure>${p.si}<figcaption><b>Sí</b>${esc(p.siT)}</figcaption></figure><figure class="mal">${p.no}<figcaption><b>Mejor no</b>${esc(p.noT)}</figcaption></figure></div></div>`).join("")}</div></section>`;
+const caraSvg=(k,c)=>`<svg xmlns="http://www.w3.org/2000/svg" class="${c||""}" width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><path fill="none" stroke="#1a1a1a" stroke-width="1.6" d="${ROSTRO[k].d}"/></svg>`;
+function secRostro(E){
+ const R=E.R; if(!R) return ""; const [c,p,n]=R[E.f];
+ return `<section class="card">${caraSvg($("rostro").value,"face-big")}<h3>Pelo y rostro ${esc(R.n.toLowerCase())}</h3><p class="sub">${esc(R.obj)} Tu textura de pelo y el tiempo que le dedicás también cuentan: conversalo con tu peluquería.</p>
+  <div class="cols"><div><h4>Cortes que te favorecen</h4>${li(c)}</div><div><h4>Peinados</h4>${li(p)}<h4 class="no">Mejor evitar</h4>${li(n)}</div><div><h4>Anteojos${E.f==="f"?" y aros":""}</h4>${li(E.f==="f"?[R.len,R.ac]:[R.len])}</div></div></section>`;
+}
+const secConj=E=>E.conj.length?`<section class="card"><h3>Conjuntos para tu objetivo</h3><p class="sub">Pensados para transmitir ${E.os.map(k=>esc(frase(k))).join(" y ")}.</p><div class="looks">${E.conj.map(c=>`<div class="look">${c.svg}<span class="tag">${esc(c.occ)} · ${NIVEL[c.nivel]}</span><div class="dots">${c.cols.map(h=>`<i style="background:${h[1]}"></i>`).join("")}</div><p>${esc(c.txt)}</p></div>`).join("")}</div></section>`:"";
+const secLamina=()=>`<section class="card lamina" id="lamina"></section>`;
+function textoExtra(E){
+ const t=[];
+ if(E.os.length) t.push("",`OBJETIVO: ${E.os.map(k=>OBJ[k].n).join(" y ")}`,...E.os.map(k=>`${OBJ[k].n}: ${OBJ[k][E.f].join("; ")}. ${E.rep(OBJ[k].regla)} Evitar: ${OBJ[k].no.join("; ")}`));
+ if(E.nivel) t.push(`FORMALIDAD: ${NIVEL[E.nivel]}. ${NIVEL_T[E.nivel]}`);
+ if(E.conj.length) t.push(...E.conj.map(c=>`${c.occ}: ${c.txt}`));
+ if(E.R){const [c,p,n]=E.R[E.f];t.push("",`PELO Y ROSTRO (${E.R.n}): cortes: ${c.join("; ")}. Peinados: ${p.join("; ")}. Evitar: ${n.join("; ")}. Anteojos: ${E.R.len}`);}
+ return t.join("\n");
+}
+
+/* ---------- lámina ---------- */
+const FOTO={img:null,z:100,x:50,y:35};
+let lamUrl="",lamBlob=null;
+function dibFoto(c,x,y,w,h){
+ const im=FOTO.img,s=Math.max(w/im.width,h/im.height)*FOTO.z/100,iw=im.width*s,ih=im.height*s;
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(im,x-(iw-w)*FOTO.x/100,y-(ih-h)*FOTO.y/100,iw,ih);c.restore();
+}
+function drawLamina(){
+ const el=$("lamina"); if(!el) return;
+ el.innerHTML=`<h3>Tu lámina de imagen</h3><p class="sub">Un resumen en una sola imagen, para guardar o compartir. La foto es opcional: se usa solo en este dispositivo y no se guarda ni se envía.</p>
+ ${FOTO.img?`<div class="lam-foto"><canvas id="lamPrev" width="320" height="392"></canvas><div><label>Acercar<input type="range" id="fz" min="100" max="300" value="${FOTO.z}"></label><label>Mover a los costados<input type="range" id="fx" min="0" max="100" value="${FOTO.x}"></label><label>Subir o bajar<input type="range" id="fy" min="0" max="100" value="${FOTO.y}"></label><button type="button" class="mini" id="fquitar">Quitar foto</button></div></div>`:""}
+ <div class="actions"><button type="button" class="btn" id="lamCrear">Crear lámina</button><label class="btn ghost" for="lamFoto">${FOTO.img?"Cambiar foto":"Agregar mi foto"}</label><input type="file" id="lamFoto" accept="image/*" class="vh"></div><div id="lamOut" aria-live="polite"></div>`;
+ brandText(el);
+ const prev=()=>{const c=$("lamPrev");if(c)dibFoto(c.getContext("2d"),0,0,320,392);}; prev();
+ [["fz","z"],["fx","x"],["fy","y"]].forEach(([i,k])=>{const r=$(i);if(r)r.addEventListener("input",()=>{FOTO[k]=+r.value;$("lamOut").innerHTML="";prev();});});
+ if($("fquitar")) $("fquitar").addEventListener("click",()=>{FOTO.img=null;drawLamina();});
+ $("lamFoto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);Object.assign(FOTO,{img:c,z:100,x:50,y:35});drawLamina();};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast("No se pudo abrir esa foto. Probá con una JPG o PNG.");};im.src=u;});
+ $("lamCrear").addEventListener("click",async()=>{const b=$("lamCrear");b.disabled=true;b.textContent="Creando…";
+  try{const c=await hacerLamina(EX);lamBlob=await new Promise(r=>c.toBlob(r,"image/png"));if(!lamBlob)throw 0;if(lamUrl)URL.revokeObjectURL(lamUrl);lamUrl=URL.createObjectURL(lamBlob);
+   const nom=`Lamina de imagen${nombreLimpio()?" - "+nombreLimpio():""}.png`, file=window.File?new File([lamBlob],nom,{type:"image/png"}):null;
+   let comp=false;try{comp=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));}catch(e){}
+   $("lamOut").innerHTML=`<img id="lamImg" src="${lamUrl}" alt="Lámina de imagen personal"><div class="actions"><button type="button" class="btn" id="lamBajar">Guardar imagen</button>${comp?`<button type="button" class="btn ghost" id="lamComp">Compartir</button>`:""}</div><p class="hint">En el celu también podés mantener apretada la imagen para guardarla.</p>`;
+   $("lamBajar").addEventListener("click",()=>guardarArchivo(lamBlob,nom).catch(()=>{}));
+   if(comp) $("lamComp").addEventListener("click",()=>navigator.share({files:[file]}).catch(()=>{}));
+  }catch(e){toast("No se pudo crear la lámina");}
+  b.disabled=false;b.textContent="Crear lámina";});
+}
+const cargaImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+const svgImg=s=>cargaImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.replace('width="104" height="212"','width="416" height="848"')));
+async function hacerLamina(E){
+ const C=BRAND.colores||{},F=BRAND.fuentes||{},ac=C.accent||"#7A2E4D",ink=C.ink||"#231B2E",mu=C.muted||"#6C6478",line=C.line||"#DCD5E3",band=C.hero||"#F1E3EA",ok=C.ok||"#2F6B4F",dis=F.display||"Georgia, serif",bod=F.body||"Arial, sans-serif",scr=F.script||dis;
+ try{await Promise.all([`400 40px ${dis}`,`400 40px ${scr}`].map(f=>document.fonts.load(f)));}catch(e){}
+ const {x}=E, W=1240, M=64;
+ const [logo,pares,conj,cuerpo]=await Promise.all([BRAND.logoInforme?cargaImg(BRAND.logoInforme):null,Promise.all(E.pares.map(async p=>[await svgImg(p.si),await svgImg(p.no)])),Promise.all(E.conj.map(c=>svgImg(c.svg))),svgImg(E.conj[0]?E.conj[0].svg:E.pares[E.pares.length-1].si)]);
+ const pinta=(c,dry)=>{
+  const t=(s,X,Y,font,col,al)=>{c.font=font;c.fillStyle=col;c.textAlign=al||"left";c.textBaseline="alphabetic";if(!dry)c.fillText(s,X,Y);};
+  const wrap=(s,X,Y,w,font,col,lh,al)=>{c.font=font;let l="";for(const p of brandStr(s).split(" ")){const n=l?l+" "+p:p;if(c.measureText(n).width>w&&l){t(l,X,Y,font,col,al);Y+=lh;l=p;}else l=n;}if(l){t(l,X,Y,font,col,al);Y+=lh;}return Y;};
+  const h=(s,X,Y)=>t(s,X,Y,`400 34px ${dis}`,ink);
+  const B=(n,w)=>`${w||400} ${n}px ${bod}`;
+  const lista=(a,X,Y,w,col)=>{for(const s of a){if(!dry){c.fillStyle=col||ac;c.beginPath();c.arc(X+5,Y-7,4,0,7);c.fill();}Y=wrap(s,X+20,Y,w-20,B(21),ink,28)+5;}return Y;};
+  if(!dry){c.fillStyle="#fff";c.fillRect(0,0,W,c.canvas.height);c.fillStyle=band;c.fillRect(0,0,W,236);}
+  // encabezado
+  if(logo&&!dry){const k=Math.min(200/logo.height,220/logo.width);c.drawImage(logo,W-M-logo.width*k,18+(200-logo.height*k)/2,logo.width*k,logo.height*k);}
+  const nom=$("nombre").value.trim()||"Mi imagen personal";
+  let fs=62;c.font=`400 ${fs}px ${dis}`;while(c.measureText(nom).width>800&&fs>32){fs-=2;c.font=`400 ${fs}px ${dis}`;}
+  t(nom,M,100,`400 ${fs}px ${dis}`,ink);
+  let yy=wrap(`${x.A.n}${x.B?" con toque de "+corto(x.B.n):""}. Estilo ${x.A.estilo.toLowerCase()}.`,M,146,820,B(24),ink,31);
+  t(`Paleta ${x.sKey}`,M,yy+2,B(24,700),ac);
+  // retrato y paleta
+  let y=280;const pw=430,ph=526;
+  if(!dry){ if(FOTO.img) dibFoto(c,M,y,pw,ph); else {c.fillStyle=C.accentSoft||band;c.fillRect(M,y,pw,ph);if(cuerpo){const k=(ph-36)/cuerpo.height;c.drawImage(cuerpo,M+(pw-cuerpo.width*k)/2,y+18,cuerpo.width*k,cuerpo.height*k);}} }
+  const X=M+pw+48,RW=W-M-X;
+  h("Tus colores",X,y+28);
+  const sws=(a,Y,hh,n)=>{const g=10,w=(RW-g*(n-1))/n;a.forEach((s,i)=>{const sx=X+i%n*(w+g),sy=Y+Math.floor(i/n)*(hh+g);if(!dry){c.fillStyle=s[1];c.fillRect(sx,sy,w,hh);c.strokeStyle="rgba(0,0,0,.14)";c.lineWidth=1;c.strokeRect(sx+.5,sy+.5,w-1,hh-1);}});};
+  sws(x.best,y+48,74,5);
+  t("Neutros base",X,y+242,B(20,700),mu);sws(x.neu,y+254,46,4);
+  t("Lejos del rostro",X,y+336,B(20,700),mu);sws(x.no,y+348,28,4);
+  wrap(`Metal: ${x.metal}.`,X,y+410,RW,B(21),ink,27);
+  if(E.nivel){t("Formalidad: ",X,y+462,B(21),ink);c.font=B(21);const fw=c.measureText("Formalidad: ").width;t(NIVEL[E.nivel],X+fw,y+462,B(21,700),ac);
+   const g=8,w=(RW-g*4)/5;if(!dry)for(let i=1;i<=5;i++){c.fillStyle=i===E.nivel?ac:line;c.fillRect(X+(i-1)*(w+g),y+478,w,12);}
+   t("Relajado",X,y+514,B(18),mu);t("Muy formal",W-M,y+514,B(18),mu,"right");}
+  y+=ph+64;
+  // marca personal
+  if(E.os.length){
+   h(brandStr(`Quiero transmitir ${E.os.map(k=>frase(k)).join(" y ")}`),M,y);y+=44;
+   const cw=(W-2*M-48)/2;
+   E.at.forEach(([k,v],i)=>{const cx=M+i%2*(cw+48),cy=y+Math.floor(i/2)*38,on=E.os.includes(k);t(OBJ[k].n,cx,cy,B(21,on?700:400),on?ac:ink);if(!dry)for(let j=1;j<=5;j++){c.fillStyle=j<=v?(on?ac:mu):line;c.fillRect(cx+cw-5*48+(j-1)*48,cy-14,40,13);}});
+   y+=4*38+8;
+   for(const k of E.os) y=wrap(`${OBJ[k].n}: ${E.rep(OBJ[k].regla)}`,M,y,W-2*M,B(21),ink,28)+4;
+   y+=48;
+  }
+  // sí y no
+  h("Sí y no",M,y);y+=24;
+  const np=E.pares.length,gp=28,cw=(W-2*M-gp*(np-1))/np;let my=y;
+  E.pares.forEach((p,i)=>{const cx=M+i*(cw+gp);t(brandStr(p.t),cx,y+22,B(21,700),ink);const w2=(cw-12)/2;
+   [[pares[i][0],"Sí",p.siT,ok],[pares[i][1],"Mejor no",p.noT,ac]].forEach(([im,tt,tx,col],j)=>{const fx=cx+j*(w2+12);if(!dry){c.fillStyle="#F7F5FB";c.fillRect(fx,y+38,w2,300);c.fillStyle=col;c.fillRect(fx,y+38,w2,5);if(im){const k=276/im.height;c.drawImage(im,fx+(w2-im.width*k)/2,y+52,im.width*k,276);}}
+    t(tt,fx,y+366,B(20,700),col);my=Math.max(my,wrap(tx,fx,y+392,w2,B(18),ink,23));});});
+  y=my+44;
+  // conjuntos
+  if(E.conj.length){h(brandStr("Conjuntos para vos"),M,y);y+=24;const g=28,cw=(W-2*M-2*g)/3;let m2=y;
+   E.conj.forEach((o,i)=>{const cx=M+i*(cw+g);if(!dry){c.fillStyle=C.accentSoft||band;c.fillRect(cx,y,cw,330);const im=conj[i];if(im){const k=306/im.height;c.drawImage(im,cx+(cw-im.width*k)/2,y+14,im.width*k,306);}}
+    t(o.occ,cx,y+362,B(21,700),ac);m2=Math.max(m2,wrap(o.txt,cx,y+390,cw,B(19),ink,25));});
+   y=m2+44;}
+  // pelo y prendas
+  {const g=36,cols=E.R?3:2,cw=(W-2*M-g*(cols-1))/cols;let ys=[],i=0;const col=(tt,a,cc)=>{const cx=M+i++*(cw+g);t(tt,cx,y,`400 28px ${dis}`,ink);ys.push(lista(a,cx,y+40,cw,cc));};
+   if(E.R){const r=E.R[E.f];col(`Pelo para rostro ${E.R.n.toLowerCase()}`,[...r[0].slice(0,3),r[1][0]]);}
+   col("Prendas firma",x.prendas.slice(0,4));col("Accesorios",x.acc.slice(0,E.R?4:4));y=Math.max(...ys)+30;}
+  // pie
+  if(!dry){c.fillStyle=band;c.fillRect(0,y,W,128);}
+  if(BRAND.slogan) t(BRAND.slogan,M,y+58,`400 42px ${scr}`,ac);
+  t("Orientativo: una asesoría personalizada confirma paleta y calces.",M,y+98,B(18),mu);
+  const k=BRAND.contacto||{};t(k.web||BRAND.marca||"",W-M,y+54,B(22,700),ink,"right");t(k.instagram||"",W-M,y+88,B(20),ink,"right");
+  return y+128;
+ };
+ const c=document.createElement("canvas");c.width=W;c.height=10;const H=Math.ceil(pinta(c.getContext("2d"),true));c.height=H;pinta(c.getContext("2d"),false);return c;
+}
+
+/* ---------- selectores de la ficha ---------- */
+function drawPicks(){
+ const r=$("rostro").value,o=objSel();
+ $("facepick").innerHTML=Object.keys(ROSTRO).map(k=>`<button type="button" data-r="${k}" aria-pressed="${k===r}">${caraSvg(k)}<span>${ROSTRO[k].n}</span></button>`).join("");
+ $("rostroHint").textContent=ROSTRO[r]?ROSTRO[r].h:"Mirate de frente con el pelo recogido y elegí la forma más parecida.";
+ $("objpick").innerHTML=ATR.map(k=>`<button type="button" data-o="${k}" aria-pressed="${o.includes(k)}">${OBJ[k].n}</button>`).join("");
+}
+$("facepick").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const k=b.dataset.r;$("rostro").value=$("rostro").value===k?"":k;drawPicks();$("facepick").querySelector(`[data-r="${k}"]`).focus({preventScroll:true});render();});
+$("objpick").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;const k=b.dataset.o;let o=objSel();if(o.includes(k))o=o.filter(z=>z!==k);else{o.push(k);if(o.length>2){o.shift();toast("Podés elegir hasta dos: reemplacé el primero");}}$("objetivos").value=o.join(",");drawPicks();$("objpick").querySelector(`[data-o="${k}"]`).focus({preventScroll:true});render();});
 
 /* ===== Cuestionario de arquetipo ===== */
 const BREVE=[
@@ -1116,7 +1572,7 @@ $("arq2").addEventListener("change",()=>{origenQuiz=false;});
 /* ===== Fichas guardadas ===== */
 let coll=null, fichas=[], currentId=null, confirmDel=null, modo="local", editMode=false;
 const LS="espejo-fichas";
-const FIELDS=["nombre","edad","altura","ojos","pelo","piel","subtono","estacion","cuerpo","arq1","arq2","notas"];
+const FIELDS=["nombre","edad","altura","ojos","pelo","piel","subtono","estacion","cuerpo","arq1","arq2","notas","rostro","objetivos","contexto"];
 function lsRead(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return []}}
 function lsWrite(a){const j=JSON.stringify(a);if(window.__nlSave)window.__nlSave(j);try{localStorage.setItem(LS,j);return true}catch(e){return !!window.__nlSave}}
 async function initStore(){
@@ -1177,6 +1633,7 @@ function cargar(id){
  document.querySelector(`input[name=genero][value="${d.genero||"f"}"]`).checked=true;
  fillCuerpo(d.cuerpo); fillArq(d.arq1,d.arq2);
  FIELDS.forEach(f=>{if(d[f]!=null&&f!=="arq1"&&f!=="arq2"&&f!=="cuerpo")$(f).value=d[f];});
+ ["rostro","objetivos","contexto"].forEach(f=>$(f).value=d[f]||""); FOTO.img=null; drawPicks();
  $("cuerpo").value=d.cuerpo; origenQuiz=!!d.origenQuiz; quizResult=d.quiz||null;
  currentId=id; editMode=true; confirmDel=null; $("saveStatus").hidden=true;
  cerrarQuiz(); cerrarPanel(); render(); drawFichas(); drawEditing(d.nombre);
@@ -1202,7 +1659,7 @@ async function borrar(id){
 function nueva(){
  currentId=null; editMode=false; origenQuiz=false; quizResult=null;
  $("nombre").value=""; $("notas").value=""; $("estacion").value="auto"; $("saveStatus").hidden=true;
- ["edad","altura","ojos","pelo","piel","subtono","arq1","arq2","cuerpo"].forEach(id=>$(id).value="");
+ ["edad","altura","ojos","pelo","piel","subtono","arq1","arq2","cuerpo","rostro","objetivos","contexto"].forEach(id=>$(id).value=""); FOTO.img=null; drawPicks();
  drawEditing(); cerrarPanel(); drawFichas(); render();
  $("ficha").scrollIntoView({behavior:"smooth",block:"start"}); $("nombre").focus({preventScroll:true});
 }
@@ -1353,7 +1810,7 @@ if(PUB){
  if(window.ResizeObserver) new ResizeObserver(alto).observe(document.body);
  addEventListener("load",alto);
 }
-fill(); render(); (PUB?Promise.resolve():initStore().then(sbInit)); setTimeout(()=>$("informe").classList.remove("first"),600);
+fill(); drawPicks(); render(); (PUB?Promise.resolve():initStore().then(sbInit)); setTimeout(()=>$("informe").classList.remove("first"),600);
 </script>
 
 </body>

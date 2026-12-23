@@ -27,7 +27,7 @@ export default function EstiloApp() {
       title="Test de estilo"
       style={{ height: alto }}
       className="block w-full border-0"
-      allow="clipboard-write"
+      allow="clipboard-write; web-share"
     />
   );
 }
