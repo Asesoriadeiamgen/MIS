@@ -1807,6 +1807,7 @@ if(PUB){
   $("informe").appendChild(sec);
  };
  const alto=()=>{try{parent.postMessage({tipo:"vb-alto",alto:document.documentElement.scrollHeight},"*");}catch(e){}};
+ if(parent!==window) document.documentElement.style.overflowY="hidden"; // el alto lo ajusta la página: evita la barra interna
  if(window.ResizeObserver) new ResizeObserver(alto).observe(document.body);
  addEventListener("load",alto);
 }
